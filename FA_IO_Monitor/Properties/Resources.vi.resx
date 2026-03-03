@@ -1,0 +1,909 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BtnClearSN_Text" xml:space="preserve">
+    <value>Xóa SN</value>
+  </data>
+  <data name="BtnClear_Text" xml:space="preserve">
+    <value>Đặt lại dữ liệu</value>
+  </data>
+  <data name="BtnCloseBarcode_Text" xml:space="preserve">
+    <value>Đóng quét mã vạch</value>
+  </data>
+  <data name="BtnOpenBarcode_Text" xml:space="preserve">
+    <value>Mở quét mã vạch</value>
+  </data>
+  <data name="BtnStart_Text" xml:space="preserve">
+    <value>Bắt đầu</value>
+  </data>
+  <data name="BtnStop_Text" xml:space="preserve">
+    <value>Dừng lại</value>
+  </data>
+  <data name="Button1_Text" xml:space="preserve">
+    <value>Kết nối máy ảnh</value>
+  </data>
+  <data name="GroupBox4_Text" xml:space="preserve">
+    <value>Trạng thái cảm biến</value>
+  </data>
+  <data name="Groupbox10_Text" xml:space="preserve">
+    <value>Kiểm tra giao tiếp TCP scanner</value>
+  </data>
+  <data name="Label14_text" xml:space="preserve">
+    <value>IO4 xả liệu</value>
+  </data>
+  <data name="Label15_Text" xml:space="preserve">
+    <value>IO3 xả liệu</value>
+  </data>
+  <data name="Label17_text" xml:space="preserve">
+    <value>IO2 xả liệu</value>
+  </data>
+  <data name="Label18_Text" xml:space="preserve">
+    <value>IO1 xả liệu</value>
+  </data>
+  <data name="Label19_Text" xml:space="preserve">
+    <value>UR chạy:</value>
+  </data>
+  <data name="Label20_Text" xml:space="preserve">
+    <value>Điểm gắp đầu tiên:</value>
+  </data>
+  <data name="Label21_Text" xml:space="preserve">
+    <value>Robot sensor</value>
+  </data>
+  <data name="Label22_Text" xml:space="preserve">
+    <value>Kích hoạt Scan:</value>
+  </data>
+  <data name="Label24_Text" xml:space="preserve">
+    <value>Số 1:</value>
+  </data>
+  <data name="Label25_Text" xml:space="preserve">
+    <value>Số 2:</value>
+  </data>
+  <data name="Label26_Text" xml:space="preserve">
+    <value>Số 4:</value>
+  </data>
+  <data name="Label27_Text" xml:space="preserve">
+    <value>Số 3:</value>
+  </data>
+  <data name="Label28_Text" xml:space="preserve">
+    <value>Danh sách thông tin</value>
+  </data>
+  <data name="Label62_Text" xml:space="preserve">
+    <value>IO1 có hàng:</value>
+  </data>
+  <data name="Label63_Text" xml:space="preserve">
+    <value>IO1 xuất hàng:</value>
+  </data>
+  <data name="Label64_Text" xml:space="preserve">
+    <value>IO1 NG:</value>
+  </data>
+  <data name="Label65_Text" xml:space="preserve">
+    <value>IO1 OK:</value>
+  </data>
+  <data name="Label66_Text" xml:space="preserve">
+    <value>IO1 sẵn sàng:</value>
+  </data>
+  <data name="label67_Text" xml:space="preserve">
+    <value>IO2 có hàng:</value>
+  </data>
+  <data name="Label68_Text" xml:space="preserve">
+    <value>IO2 xuất hàng:</value>
+  </data>
+  <data name="Label69_Text" xml:space="preserve">
+    <value>IO2 NG:</value>
+  </data>
+  <data name="Label70_Text" xml:space="preserve">
+    <value>IO2 OK:</value>
+  </data>
+  <data name="Label71_Text" xml:space="preserve">
+    <value>IO2 sẵn sàng:</value>
+  </data>
+  <data name="Label72_Text" xml:space="preserve">
+    <value>IO3 có hàng:</value>
+  </data>
+  <data name="Label73_Text" xml:space="preserve">
+    <value>IO3 xuất hàng:</value>
+  </data>
+  <data name="Label74_Text" xml:space="preserve">
+    <value>IO3 NG:</value>
+  </data>
+  <data name="Label75_Text" xml:space="preserve">
+    <value>IO3 OK:</value>
+  </data>
+  <data name="Label76_Text" xml:space="preserve">
+    <value>IO3 sẵn sàng:</value>
+  </data>
+  <data name="Label77_Text" xml:space="preserve">
+    <value>IO4 có hàng:</value>
+  </data>
+  <data name="Label78_Text" xml:space="preserve">
+    <value>IO4 xuất hàng:</value>
+  </data>
+  <data name="Label79_Text" xml:space="preserve">
+    <value>IO4 NG:</value>
+  </data>
+  <data name="Label80_Text" xml:space="preserve">
+    <value>IO4 OK:</value>
+  </data>
+  <data name="Label81_Text" xml:space="preserve">
+    <value>IO4 sẵn sàng:</value>
+  </data>
+  <data name="Label82_Text" xml:space="preserve">
+    <value>IO1 kiểm tra:</value>
+  </data>
+  <data name="label83_Text" xml:space="preserve">
+    <value>IO2 kiểm tra:</value>
+  </data>
+  <data name="Label84_text" xml:space="preserve">
+    <value>IO3 kiểm tra:</value>
+  </data>
+  <data name="Label85_Text" xml:space="preserve">
+    <value>IO4 kiểm tra:</value>
+  </data>
+  <data name="Label99_Text" xml:space="preserve">
+    <value>IO5 kiểm tra:</value>
+  </data>
+  <data name="Label102_Text" xml:space="preserve">
+    <value>IO5 có hàng:</value>
+  </data>
+  <data name="Label103_Text" xml:space="preserve">
+    <value>IO5 xuất hàng:</value>
+  </data>
+  <data name="Label104_Text" xml:space="preserve">
+    <value>IO5 NG:</value>
+  </data>
+  <data name="Label105_Text" xml:space="preserve">
+    <value>IO5 OK:</value>
+  </data>
+  <data name="Label106_Text" xml:space="preserve">
+    <value>IO5 sẵn sàng:</value>
+  </data>
+  <data name="Label107_Text" xml:space="preserve">
+    <value>IO6 kiểm tra:</value>
+  </data>
+  <data name="Label108_Text" xml:space="preserve">
+    <value>IO6 có hàng:</value>
+  </data>
+  <data name="Label109_Text" xml:space="preserve">
+    <value>IO6 xuất hàng:</value>
+  </data>
+  <data name="Label110_Text" xml:space="preserve">
+    <value>IO6 NG:</value>
+  </data>
+  <data name="Label111_Text" xml:space="preserve">
+    <value>IO6 OK:</value>
+  </data>
+  <data name="Label112_Text" xml:space="preserve">
+    <value>IO6 sẵn sàng:</value>
+  </data>
+  <data name="Label113_Text" xml:space="preserve">
+    <value>IO7 kiểm tra:</value>
+  </data>
+  <data name="Label114_Text" xml:space="preserve">
+    <value>IO7 có hàng:</value>
+  </data>
+  <data name="Label115_Text" xml:space="preserve">
+    <value>IO7 xuất hàng:</value>
+  </data>
+  <data name="Label116_Text" xml:space="preserve">
+    <value>IO7 NG:</value>
+  </data>
+  <data name="Label117_Text" xml:space="preserve">
+    <value>IO7 OK:</value>
+  </data>
+  <data name="Label118_Text" xml:space="preserve">
+    <value>IO7 sẵn sàng:</value>
+  </data>
+  <data name="Label119_Text" xml:space="preserve">
+    <value>IO8 kiểm tra:</value>
+  </data>
+  <data name="Label120_Text" xml:space="preserve">
+    <value>IO8 có hàng:</value>
+  </data>
+  <data name="Label121_Text" xml:space="preserve">
+    <value>IO8 xuất hàng:</value>
+  </data>
+  <data name="Label122_Text" xml:space="preserve">
+    <value>IO8 NG:</value>
+  </data>
+  <data name="Label123_Text" xml:space="preserve">
+    <value>IO8 OK:</value>
+  </data>
+  <data name="Label124_Text" xml:space="preserve">
+    <value>IO8 sẵn sàng:</value>
+  </data>
+  <data name="Label125_Text" xml:space="preserve">
+    <value>IO8 xả liệu</value>
+  </data>
+  <data name="Label126_Text" xml:space="preserve">
+    <value>IO7 xả liệu</value>
+  </data>
+  <data name="Label127_text" xml:space="preserve">
+    <value>IO6 xả liệu</value>
+  </data>
+  <data name="Label128_Text" xml:space="preserve">
+    <value>IO5 xả liệu</value>
+  </data>
+  <data name="Label129_Text" xml:space="preserve">
+    <value>Số 8:</value>
+  </data>
+  <data name="Label130_Text" xml:space="preserve">
+    <value>Số 7:</value>
+  </data>
+  <data name="Label131_text" xml:space="preserve">
+    <value>Số 6:</value>
+  </data>
+  <data name="Label132_Text" xml:space="preserve">
+    <value>Số 5:</value>
+  </data>
+  <data name="CheckboxTCP_Text" xml:space="preserve">
+    <value>Kích hoạt giao tiếp TCP</value>
+  </data>
+  <data name="Button2_Text" xml:space="preserve">
+    <value>Kích hoạt camera</value>
+  </data>
+  <data name="ChkUseWeb_Text" xml:space="preserve">
+    <value>Kích hoạt Webservice</value>
+  </data>
+  <data name="ChkUseBarcode_Text" xml:space="preserve">
+    <value>Bật quét mã vạch</value>
+  </data>
+  <data name="CheckBox_SendStr" xml:space="preserve">
+    <value>Gửi chuỗi</value>
+  </data>
+  <data name="BtnRefreshComport_Text" xml:space="preserve">
+    <value>Làm mới Comport</value>
+  </data>
+  <data name="Label92_Text" xml:space="preserve">
+    <value>GH mã vạch:</value>
+  </data>
+  <data name="Label100_Text" xml:space="preserve">
+    <value>BNDTDMV:</value>
+  </data>
+  <data name="Label93_Text" xml:space="preserve">
+    <value>Quá TG quét:</value>
+  </data>
+  <data name="Btn_Connect_Mysql_Text" xml:space="preserve">
+    <value>Kiểm tra kết nối DB</value>
+  </data>
+  <data name="ChkUse1Equ" xml:space="preserve">
+    <value>Kích hoạt IO1</value>
+  </data>
+  <data name="ChkUse2Equ" xml:space="preserve">
+    <value>Kích hoạt IO2</value>
+  </data>
+  <data name="ChkUse3Equ" xml:space="preserve">
+    <value>Kích hoạt IO3</value>
+  </data>
+  <data name="ChkUse4Equ" xml:space="preserve">
+    <value>Kích hoạt IO4</value>
+  </data>
+  <data name="Label10_Text" xml:space="preserve">
+    <value>Tên ổ đĩa IO2:</value>
+  </data>
+  <data name="Label11_Text" xml:space="preserve">
+    <value>Tên ổ đĩa IO3:</value>
+  </data>
+  <data name="Label12_Text" xml:space="preserve">
+    <value>Tên ổ đĩa IO4:</value>
+  </data>
+  <data name="Label33_Text" xml:space="preserve">
+    <value>IO1 IP:</value>
+  </data>
+  <data name="Label32_Text" xml:space="preserve">
+    <value>IO2 IP:</value>
+  </data>
+  <data name="Label31_Text" xml:space="preserve">
+    <value>IO3 IP:</value>
+  </data>
+  <data name="Label30_Text" xml:space="preserve">
+    <value>IO4 IP:</value>
+  </data>
+  <data name="ChkUse5Equ" xml:space="preserve">
+    <value>Kích hoạt IO5</value>
+  </data>
+  <data name="ChkUse6Equ" xml:space="preserve">
+    <value>Kích hoạt IO6</value>
+  </data>
+  <data name="ChkUse7Equ" xml:space="preserve">
+    <value>Kích hoạt IO7</value>
+  </data>
+  <data name="ChkUse8Equ" xml:space="preserve">
+    <value>Kích hoạt IO8</value>
+  </data>
+  <data name="Label140_Text" xml:space="preserve">
+    <value>Tên ổ đĩa IO5:</value>
+  </data>
+  <data name="Label139_Text" xml:space="preserve">
+    <value>Tên ổ đĩa IO6:</value>
+  </data>
+  <data name="Label138_Text" xml:space="preserve">
+    <value>Tên ổ đĩa IO7:</value>
+  </data>
+  <data name="Label137_Text" xml:space="preserve">
+    <value>Tên ổ đĩa IO8:</value>
+  </data>
+  <data name="Label136_Text" xml:space="preserve">
+    <value>IO5 IP:</value>
+  </data>
+  <data name="Label135_Text" xml:space="preserve">
+    <value>IO6 IP:</value>
+  </data>
+  <data name="Label134_Text" xml:space="preserve">
+    <value>IO7 IP:</value>
+  </data>
+  <data name="Label133_Text" xml:space="preserve">
+    <value>IO8 IP:</value>
+  </data>
+  <data name="CheckboxByStation" xml:space="preserve">
+    <value>Gửi mẫu ATS theo trạm</value>
+  </data>
+  <data name="CheckboxDip_Text" xml:space="preserve">
+    <value>Phân phối IP vào DB</value>
+  </data>
+  <data name="CheckboxSocketSendIP_Text" xml:space="preserve">
+    <value>Phân phối IP cho máy tính được kiểm tra</value>
+  </data>
+  <data name="CheckboxCheckBC_Text" xml:space="preserve">
+    <value>Lọc mã QR trạm IO</value>
+  </data>
+  <data name="GroupBox11_Text" xml:space="preserve">
+    <value>So khớp mẫu loại máy</value>
+  </data>
+  <data name="Label9_Text" xml:space="preserve">
+    <value>Tên ổ đĩa IO1:</value>
+  </data>
+  <data name="Checkbox1_Text" xml:space="preserve">
+    <value>Khớp màu mẫu</value>
+  </data>
+  <data name="Button3_Text" xml:space="preserve">
+    <value>Sửa file color</value>
+  </data>
+  <data name="ButtonEditDocument_Text" xml:space="preserve">
+    <value>Sửa file model</value>
+  </data>
+  <data name="CheckboxLocalDcm_Text" xml:space="preserve">
+    <value>Dùng file cục bộ</value>
+  </data>
+  <data name="CheckboxRemoteDcm_Text" xml:space="preserve">
+    <value>Dùng file từ xa</value>
+  </data>
+  <data name="Label173_Text" xml:space="preserve">
+    <value>URL tài liệu từ xa:</value>
+  </data>
+  <data name="Groupbox9_Text" xml:space="preserve">
+    <value>So sánh SN</value>
+  </data>
+  <data name="ChkSNEnable_Text" xml:space="preserve">
+    <value>Bật đối chiếu SN</value>
+  </data>
+  <data name="Gpb_Wifi" xml:space="preserve">
+    <value>Tự động kết nối lại wifi</value>
+  </data>
+  <data name="Groupbox12_Text" xml:space="preserve">
+    <value>Thông tin máy tính IO</value>
+  </data>
+  <data name="CkbUserInforSend_Text" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="Label181_Text" xml:space="preserve">
+    <value>Tên đăng nhập:</value>
+  </data>
+  <data name="Label180_Text" xml:space="preserve">
+    <value>Mật khẩu:</value>
+  </data>
+  <data name="ButtonAdd_Text" xml:space="preserve">
+    <value>Thêm</value>
+  </data>
+  <data name="Label2_Text" xml:space="preserve">
+    <value>Cảm biến Robot</value>
+  </data>
+  <data name="Label3_Text" xml:space="preserve">
+    <value>Điểm gắp đầu tiên:</value>
+  </data>
+  <data name="Label4_Text" xml:space="preserve">
+    <value>UR chạy:</value>
+  </data>
+  <data name="Label5_Text" xml:space="preserve">
+    <value>IO1 xả liệu</value>
+  </data>
+  <data name="Label6_Text" xml:space="preserve">
+    <value>IO2 xả liệu</value>
+  </data>
+  <data name="Label7_Text" xml:space="preserve">
+    <value>IO3 xả liệu</value>
+  </data>
+  <data name="Label8_Text" xml:space="preserve">
+    <value>IO4 xả liệu</value>
+  </data>
+  <data name="Label144_Text" xml:space="preserve">
+    <value>IO5 xả liệu</value>
+  </data>
+  <data name="Label143_Text" xml:space="preserve">
+    <value>IO6 xả liệu</value>
+  </data>
+  <data name="Label142_Text" xml:space="preserve">
+    <value>IO7 xả liệu</value>
+  </data>
+  <data name="Label141_Text" xml:space="preserve">
+    <value>IO8 xả liệu</value>
+  </data>
+  <data name="Label37_Text" xml:space="preserve">
+    <value>IO1 OK/NG:</value>
+  </data>
+  <data name="Label36_Text" xml:space="preserve">
+    <value>IO1 OK:</value>
+  </data>
+  <data name="Label35_Text" xml:space="preserve">
+    <value>IO1 NG:</value>
+  </data>
+  <data name="Label34_Text" xml:space="preserve">
+    <value>IO1 xuất hàng:</value>
+  </data>
+  <data name="Label38_Text" xml:space="preserve">
+    <value>IO1 có hàng:</value>
+  </data>
+  <data name="Label39_Text" xml:space="preserve">
+    <value>IO1 kiểm tra:</value>
+  </data>
+  <data name="Label41_Text" xml:space="preserve">
+    <value>IO2 OK/NG</value>
+  </data>
+  <data name="Label40_Text" xml:space="preserve">
+    <value>IO2 OK:</value>
+  </data>
+  <data name="Label45_Text" xml:space="preserve">
+    <value>IO2 NG:</value>
+  </data>
+  <data name="Label44_Text" xml:space="preserve">
+    <value>IO2 xuất hàng:</value>
+  </data>
+  <data name="Label43_Text" xml:space="preserve">
+    <value>IO2 có hàng:</value>
+  </data>
+  <data name="Label42_Text" xml:space="preserve">
+    <value>IO2 kiểm tra:</value>
+  </data>
+  <data name="Label47_Text" xml:space="preserve">
+    <value>IO3 OK/NG</value>
+  </data>
+  <data name="Label46_Text" xml:space="preserve">
+    <value>IO3 OK:</value>
+  </data>
+  <data name="Label49_Text" xml:space="preserve">
+    <value>IO3 NG:</value>
+  </data>
+  <data name="Label48_Text" xml:space="preserve">
+    <value>IO3 xuất hàng:</value>
+  </data>
+  <data name="Label51_Text" xml:space="preserve">
+    <value>IO3 có hàng:</value>
+  </data>
+  <data name="Label50_Text" xml:space="preserve">
+    <value>IO3 kiểm tra:</value>
+  </data>
+  <data name="Label55_Text" xml:space="preserve">
+    <value>IO4 OK/NG:</value>
+  </data>
+  <data name="Label54_Text" xml:space="preserve">
+    <value>IO4 OK:</value>
+  </data>
+  <data name="Label53_Text" xml:space="preserve">
+    <value>IO4 NG:</value>
+  </data>
+  <data name="Label52_Text" xml:space="preserve">
+    <value>IO4 xuất hàng:</value>
+  </data>
+  <data name="Label57_Text" xml:space="preserve">
+    <value>IO4 có hàng:</value>
+  </data>
+  <data name="Label56_Text" xml:space="preserve">
+    <value>IO4 kiểm tra:</value>
+  </data>
+  <data name="Label168_Text" xml:space="preserve">
+    <value>IO5 OK/NG</value>
+  </data>
+  <data name="Label167_Text" xml:space="preserve">
+    <value>IO5 OK:</value>
+  </data>
+  <data name="Label166_Text" xml:space="preserve">
+    <value>IO5 NG:</value>
+  </data>
+  <data name="Label165_Text" xml:space="preserve">
+    <value>IO5 xuất hàng:</value>
+  </data>
+  <data name="Label164_Text" xml:space="preserve">
+    <value>IO5 có hàng:</value>
+  </data>
+  <data name="Label163_Text" xml:space="preserve">
+    <value>IO5 kiểm tra:</value>
+  </data>
+  <data name="Label162_Text" xml:space="preserve">
+    <value>IO6 OK/NG</value>
+  </data>
+  <data name="Label161_Text" xml:space="preserve">
+    <value>IO6 OK:</value>
+  </data>
+  <data name="Label160_Text" xml:space="preserve">
+    <value>IO6 NG:</value>
+  </data>
+  <data name="Label159_Text" xml:space="preserve">
+    <value>IO6 xuất hàng:</value>
+  </data>
+  <data name="Label158_Text" xml:space="preserve">
+    <value>IO6 có hàng:</value>
+  </data>
+  <data name="Label157_Text" xml:space="preserve">
+    <value>IO6 kiểm tra:</value>
+  </data>
+  <data name="Label156_Text" xml:space="preserve">
+    <value>IO7 OK/NG</value>
+  </data>
+  <data name="Label155_Text" xml:space="preserve">
+    <value>IO7 OK:</value>
+  </data>
+  <data name="Label154_Text" xml:space="preserve">
+    <value>IO7 NG:</value>
+  </data>
+  <data name="Label153_Text" xml:space="preserve">
+    <value>IO7 xuất hàng:</value>
+  </data>
+  <data name="Label152_Text" xml:space="preserve">
+    <value>IO7 có hàng:</value>
+  </data>
+  <data name="Label151_Text" xml:space="preserve">
+    <value>IO7 kiểm tra:</value>
+  </data>
+  <data name="Label150_Text" xml:space="preserve">
+    <value>IO8 OK/NG</value>
+  </data>
+  <data name="Label149_Text" xml:space="preserve">
+    <value>IO8 OK:</value>
+  </data>
+  <data name="Label148_Text" xml:space="preserve">
+    <value>IO8 NG:</value>
+  </data>
+  <data name="Label147_Text" xml:space="preserve">
+    <value>IO8 xuất hàng:</value>
+  </data>
+  <data name="Label146_Text" xml:space="preserve">
+    <value>IO8 có hàng:</value>
+  </data>
+  <data name="Label145_Text" xml:space="preserve">
+    <value>IO8 kiểm tra:</value>
+  </data>
+  <data name="Label98_Text" xml:space="preserve">
+    <value>Trạng thái:</value>
+  </data>
+  <data name="Label101_Text" xml:space="preserve">
+    <value>Kẹp chuyển UR:</value>
+  </data>
+  <data name="Label88_Text" xml:space="preserve">
+    <value>Loại dây:</value>
+  </data>
+  <data name="Label94_Text" xml:space="preserve">
+    <value>#1 bật/tắt:</value>
+  </data>
+  <data name="Label95_Text" xml:space="preserve">
+    <value>#2 bật/tắt:</value>
+  </data>
+  <data name="Label96_Text" xml:space="preserve">
+    <value>#3 bật/tắt:</value>
+  </data>
+  <data name="Label97_Text" xml:space="preserve">
+    <value>#4 bật/tắt:</value>
+  </data>
+  <data name="Label172_Text" xml:space="preserve">
+    <value>#5 bật/tắt:</value>
+  </data>
+  <data name="Label171_Text" xml:space="preserve">
+    <value>#6 bật/tắt:</value>
+  </data>
+  <data name="Label170_Text" xml:space="preserve">
+    <value>#7 bật/tắt:</value>
+  </data>
+  <data name="Label169_Text" xml:space="preserve">
+    <value>#8 bật/tắt:</value>
+  </data>
+  <data name="Test111" xml:space="preserve">
+    <value>tieng viet</value>
+  </data>
+  <data name="Error_PLCIP_Empty" xml:space="preserve">
+    <value>IP của PLC trống, vui lòng thử lại.</value>
+  </data>
+  <data name="Wait" xml:space="preserve">
+    <value>Chờ</value>
+  </data>
+  <data name="Connecting_PLC" xml:space="preserve">
+    <value>Kết nối PLC</value>
+  </data>
+  <data name="Connecting_Robot_PLC" xml:space="preserve">
+    <value>Kết nối robot</value>
+  </data>
+  <data name="Reach_max_attps" xml:space="preserve">
+    <value>đã đạt số lần thử tối đa</value>
+  </data>
+  <data name="Btn1Equi_Text" xml:space="preserve">
+    <value>IO1</value>
+  </data>
+  <data name="Btn2Equi_Text" xml:space="preserve">
+    <value>IO2</value>
+  </data>
+  <data name="Btn3Equi_Text" xml:space="preserve">
+    <value>IO3</value>
+  </data>
+  <data name="Btn4Equi_Text" xml:space="preserve">
+    <value>IO4</value>
+  </data>
+  <data name="Btn5Equi_Text" xml:space="preserve">
+    <value>IO5</value>
+  </data>
+  <data name="Btn6Equi_Text" xml:space="preserve">
+    <value>IO6</value>
+  </data>
+  <data name="Btn7Equi_Text" xml:space="preserve">
+    <value>IO7</value>
+  </data>
+  <data name="Btn8Equi_Text" xml:space="preserve">
+    <value>IO8</value>
+  </data>
+  <data name="Label29_Text" xml:space="preserve">
+    <value>Cổng nối tiếp:</value>
+  </data>
+  <data name="IO1_TestOK" xml:space="preserve">
+    <value>Tín hiệu Test OK IO1 được kích hoạt.</value>
+  </data>
+  <data name="IO2_TestOK" xml:space="preserve">
+    <value>Tín hiệu Test OK IO2 được kích hoạt.</value>
+  </data>
+  <data name="IO3_TestOK" xml:space="preserve">
+    <value>Tín hiệu TestOK IO3 được kích hoạt.</value>
+  </data>
+  <data name="IO4_TestOK" xml:space="preserve">
+    <value>Tín hiệu TestOK IO4 được kích hoạt</value>
+  </data>
+  <data name="IO5_TestOK" xml:space="preserve">
+    <value>Tín hiệu TestOK IO5 được kích hoạt.</value>
+  </data>
+  <data name="IO6_TestOK" xml:space="preserve">
+    <value>Tín hiệu TestOK IO6 được kích hoạt.</value>
+  </data>
+  <data name="IO7_TestOK" xml:space="preserve">
+    <value>Tín hiệu TestOK IO7 được kích hoạt.</value>
+  </data>
+  <data name="IO8_TestOK" xml:space="preserve">
+    <value>Tín hiệu TestOK IO8 được kích hoạt.</value>
+  </data>
+  <data name="Scan_Barcode" xml:space="preserve">
+    <value>Dữ liệu từ Scan:  </value>
+  </data>
+  <data name="Convert_ModelColor_Success" xml:space="preserve">
+    <value>Chuyển đổi màu sắc máy thành công:</value>
+  </data>
+  <data name="Close_Form_Title" xml:space="preserve">
+    <value>Bạn có chắc muốn đóng chương trình không?</value>
+  </data>
+  <data name="Close_Title" xml:space="preserve">
+    <value>Đóng thông báo</value>
+  </data>
+  <data name="HaveDUT1" xml:space="preserve">
+    <value>Tín hiệu vật liệu IO1 được kích hoạt.</value>
+  </data>
+  <data name="HaveDUT2" xml:space="preserve">
+    <value>Tín hiệu vật liệu IO2 được kích hoạt.</value>
+  </data>
+  <data name="HaveDUT3" xml:space="preserve">
+    <value>Tín hiệu vật liệu IO3 được kích hoạt.</value>
+  </data>
+  <data name="HaveDUT4" xml:space="preserve">
+    <value>Tín hiệu vật liệu IO4 được kích hoạt.</value>
+  </data>
+  <data name="HaveDUT5" xml:space="preserve">
+    <value>Tín hiệu vật liệu IO5 được kích hoạt.</value>
+  </data>
+  <data name="HaveDUT6" xml:space="preserve">
+    <value>Tín hiệu vật liệu IO6 được kích hoạt.</value>
+  </data>
+  <data name="HaveDUT7" xml:space="preserve">
+    <value>Tín hiệu vật liệu IO7 được kích hoạt.</value>
+  </data>
+  <data name="HaveDUT8" xml:space="preserve">
+    <value>Tín hiệu vật liệu IO8 được kích hoạt.</value>
+  </data>
+  <data name="OutOK1" xml:space="preserve">
+    <value>Tín hiệu xuất hàng IO1 được kích hoạt.</value>
+  </data>
+  <data name="OutOK2" xml:space="preserve">
+    <value>Tín hiệu xuất hàng IO2 được kích hoạt.</value>
+  </data>
+  <data name="OutOK3" xml:space="preserve">
+    <value>Tín hiệu xuất hàng IO3 được kích hoạt.</value>
+  </data>
+  <data name="OutOK4" xml:space="preserve">
+    <value>Tín hiệu xuất hàng IO4 được kích hoạt.</value>
+  </data>
+  <data name="OutOK5" xml:space="preserve">
+    <value>Tín hiệu xuất hàng IO5 được kích hoạt.</value>
+  </data>
+  <data name="OutOK6" xml:space="preserve">
+    <value>Tín hiệu xuất hàng IO6 được kích hoạt.</value>
+  </data>
+  <data name="OutOK7" xml:space="preserve">
+    <value>Tín hiệu xuất hàng IO7 được kích hoạt.</value>
+  </data>
+  <data name="OutOK8" xml:space="preserve">
+    <value>Tín hiệu xuất hàng IO8 được kích hoạt.</value>
+  </data>
+  <data name="Info_Test1" xml:space="preserve">
+    <value>IO1 đã kích hoạt tín hiệu test.</value>
+  </data>
+  <data name="Info_Test2" xml:space="preserve">
+    <value>IO2 đã kích hoạt tín hiệu test.</value>
+  </data>
+  <data name="Info_Test3" xml:space="preserve">
+    <value>IO3 đã kích hoạt tín hiệu test.</value>
+  </data>
+  <data name="Info_Test4" xml:space="preserve">
+    <value>IO4 đã kích hoạt tín hiệu test.</value>
+  </data>
+  <data name="Info_Test5" xml:space="preserve">
+    <value>IO5 đã kích hoạt tín hiệu test.</value>
+  </data>
+  <data name="Info_Test6" xml:space="preserve">
+    <value>IO6 đã kích hoạt tín hiệu test.</value>
+  </data>
+  <data name="Info_Test7" xml:space="preserve">
+    <value>IO7 đã kích hoạt tín hiệu test.</value>
+  </data>
+  <data name="Info_Test8" xml:space="preserve">
+    <value>IO8 đã kích hoạt tín hiệu test.</value>
+  </data>
+  <data name="TestNG1" xml:space="preserve">
+    <value>Tín hiệu Test NG IO1 được kích hoạt.</value>
+  </data>
+  <data name="TestNG2" xml:space="preserve">
+    <value>Tín hiệu Test NG IO2 được kích hoạt.</value>
+  </data>
+  <data name="TestNG3" xml:space="preserve">
+    <value>Tín hiệu Test NG IO3 được kích hoạt.</value>
+  </data>
+  <data name="TestNG4" xml:space="preserve">
+    <value>Tín hiệu Test NG IO4 được kích hoạt.</value>
+  </data>
+  <data name="TestNG5" xml:space="preserve">
+    <value>Tín hiệu Test NG IO5 được kích hoạt.</value>
+  </data>
+  <data name="TestNG6" xml:space="preserve">
+    <value>Tín hiệu Test NG IO6 được kích hoạt.</value>
+  </data>
+  <data name="TestNG7" xml:space="preserve">
+    <value>Tín hiệu Test NG IO7 được kích hoạt.</value>
+  </data>
+  <data name="TestNG8" xml:space="preserve">
+    <value>Tín hiệu Test NG IO8 được kích hoạt.</value>
+  </data>
+  <data name="Color_Edit_Button_Document" xml:space="preserve">
+    <value>Get SFCS</value>
+  </data>
+  <data name="Color_Edit_Button2" xml:space="preserve">
+    <value>Kiểm tra khớp</value>
+  </data>
+  <data name="Color_Edit_Button1" xml:space="preserve">
+    <value>Lưu thay đổi</value>
+  </data>
+</root>

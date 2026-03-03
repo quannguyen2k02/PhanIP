@@ -1,0 +1,17 @@
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\obj\Debug\FA_IO_Monitor.csproj.AssemblyReference.cache
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\obj\Debug\FA_IO_Monitor.frmMain.resources
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\obj\Debug\FA_IO_Monitor.Properties.Resources.resources
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\obj\Debug\FA_IO_Monitor.csproj.GenerateResource.cache
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\obj\Debug\FA_IO_Monitor.csproj.CoreCompileInputs.cache
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\bin\Debug\FA_IO_Monitor.exe.config
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\bin\Debug\FA_IO_Monitor.exe
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\bin\Debug\FA_IO_Monitor.pdb
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\bin\Debug\AxInterop.ActProgTypeLib.dll
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\bin\Debug\AxInterop.ActSupportMsgLib.dll
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\bin\Debug\MySql.Data.dll
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\bin\Debug\Newtonsoft.Json.dll
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\obj\Debug\FA_IO_Monitor.csproj.CopyComplete
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\obj\Debug\FA_IO_Monitor.exe
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\obj\Debug\FA_IO_Monitor.pdb
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\bin\Debug\Interop.ActProgTypeLib.dll
+C:\Users\D21044623\Source\Repos\FA-IO-Monitor\FA_IO_Monitor\bin\Debug\Interop.ActSupportMsgLib.dll

@@ -1,0 +1,4143 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Ike.Standard</name>
+    </assembly>
+    <members>
+        <member name="T:Ike.Standard.DataInteraction.NetworkSocket">
+            <summary>
+            局域网网络通讯
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.NetworkSocket._disposed">
+            <summary>
+            添加释放标志
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.NetworkSocket._ipAddress">
+            <summary>
+            目标IP地址
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.NetworkSocket._port">
+            <summary>
+            目标IP端口号
+            </summary>
+        </member>
+        <member name="E:Ike.Standard.DataInteraction.NetworkSocket.ReceiveEvent">
+            <summary>
+            当接收数据时触发的事件
+            </summary>
+        </member>
+        <member name="E:Ike.Standard.DataInteraction.NetworkSocket.LogEvent">
+            <summary>
+            日志事件,收发时系统消息
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.NetworkSocket.socketListen">
+            <summary>
+            监听当前实例消息接收
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.NetworkSocket.socketSend">
+            <summary>
+            发送消息实例
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.NetworkSocket._receivedMessage">
+            <summary>
+            等待接收-接收消息
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.NetworkSocket._isMessageReceived">
+            <summary>
+            等待接收-是否接收成功
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.NetworkSocket._isWaitReceived">
+            <summary>
+            等待接收-是否触发信号
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.NetworkSocket._messageEvent">
+            <summary>
+            等待接收-信号
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.NetworkSocket.#ctor(System.String,System.Int32,System.Int32,System.Int32,System.Func{System.String,System.Threading.Tasks.Task{System.String}})">
+            <summary>
+            局域网TPC通讯构造函数
+            </summary>
+            <param name="targetIpaddress">目标IP地址</param>
+            <param name="targetPort">目标IP端口号</param>
+            <param name="thisPort">本机IP端口号</param>
+            <param name="maxConnect">本机支持最大连接数</param>
+            <param name="receviceCallBreak">处理接收数据并且回复消息的方法,如果不通过此方法返回数据也可使用 [<see cref="E:Ike.Standard.DataInteraction.NetworkSocket.ReceiveEvent"/>] 事件接收后主动调用 [<see cref="M:Ike.Standard.DataInteraction.NetworkSocket.Send(System.String)"/>] 发送数据到目标地址 </param>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.NetworkSocket.ListenCallBreak(System.String,Ike.Standard.Sockets.MessageType)">
+            <summary>
+            监听回调事件
+            </summary>
+            <param name="message">消息</param>
+            <param name="type">消息类型</param>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.NetworkSocket.SendCallBreak(System.String,Ike.Standard.Sockets.MessageType)">
+            <summary>
+            发送回调事件
+            </summary>
+            <param name="message">消息</param>
+            <param name="type">消息类型</param>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.NetworkSocket.Send(System.String)">
+            <summary>
+            发送消息
+            </summary>
+            <param name="message">消息</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.NetworkSocket.SendWaitReceive(System.String,System.Int32,System.String@)">
+            <summary>
+            发送并且等待接收
+            </summary>
+            <param name="message">发送的消息</param>
+            <param name="timeout">超时时间(ms)</param>
+            <param name="result">如果接收成功则为接收信息,反之则为异常消息</param>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.NetworkSocket.WaitReceiveMessage(System.String@,System.Int32)">
+            <summary>
+            等待接收一条消息
+            </summary>
+            <param name="result">等待结果,如果成功则为接收的消息,如果失败,则为失败说明</param>
+            <param name="timeout">等待超时时间(ms)</param>
+            <returns>是否接收成功</returns>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.NetworkSocket.Dispose">
+            <summary>
+            释放资源
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.NetworkSocket.Dispose(System.Boolean)">
+            <summary>
+            实际的资源释放逻辑
+            </summary>
+            <param name="disposing">是否由Dispose方法调用</param>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.NetworkSocket.Finalize">
+            <summary>
+            可选：终结器（安全网）
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.DataInteraction.SharedMemory">
+            <summary>
+            共享内存通讯
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.mapName">
+            <summary>
+            共享区域名称
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.WRFLAG">
+            <summary>
+            判断等待读取的前缀标志
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.capacity">
+            <summary>
+            分配给内存区域的最大容量
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.isReceive">
+            <summary>
+            表示是否等待接收的标识
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.isWaitRead">
+            <summary>
+            表示是否等待读取的标识
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.isMutexApp">
+            <summary>
+            表示是否等启用进程互斥
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.client">
+            <summary>
+            当前客户端身份标志
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.mmfA">
+            <summary>
+            内存映射文件对象A
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.mmfB">
+            <summary>
+            内存映射文件对象B
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.eventA">
+            <summary>
+            等待事件-A
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.eventB">
+            <summary>
+            等待事件-B
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.eventWaitRead">
+            <summary>
+            等待事件-等待读取
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.eventReceive">
+            <summary>
+            等待事件-等待接收
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.mutexApp">
+            <summary>
+            进程互斥锁
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.isRunning">
+            <summary>
+            进程是否运行
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.cancellationTokenSource">
+            <summary>
+            取消监听器的令牌
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.DataInteraction.SharedMemory.MapName">
+            <summary>
+            获取分配给内存映射区域的名称
+            </summary>
+        </member>
+        <member name="E:Ike.Standard.DataInteraction.SharedMemory.ReceiveEvent">
+            <summary>
+            当写入数据时触发的接收事件
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.DataInteraction.SharedMemory.Identity">
+            <summary>
+            客户端身份
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.Identity.ClientA">
+            <summary>
+            客户端A
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DataInteraction.SharedMemory.Identity.ClientB">
+            <summary>
+            客户端B
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.#ctor(Ike.Standard.DataInteraction.SharedMemory.Identity,System.String,System.Int32,System.Boolean)">
+            <summary>
+            构造函数,创建通讯对象并且启动监听器
+            </summary>
+            <param name="client">两端共享,分别指定为A或B,如两端标志相同则无法进行数据收发</param>
+            <param name="mapName">分配给内存映射区域的名称,确保两端名称完全一致</param>
+            <param name="capacity">分配的共享内存区域最大容量,确保两端容量完全一致</param>
+            <param name="isMutexApp">是否启用进程互斥锁,确保实例唯一性</param>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.SetSignal(System.Boolean)">
+            <summary>
+            设置状态有信号状态,允许线程继续执行
+            </summary>
+            <param name="isCurrent">标志信号为本身信号还是对方信号</param>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.ListenForData">
+            <summary>
+            监听共享内存中的数据
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.Write(System.IO.MemoryMappedFiles.MemoryMappedFile,System.String)">
+            <summary>
+            写入数据到共享内存
+            </summary>
+            <param name="mmf">映射文件对象</param>
+            <param name="text">写入的内容</param>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.StartListener">
+            <summary>
+            启动监听器
+            </summary>
+            <returns></returns>
+            <exception cref="T:System.InvalidOperationException">监听器已启动</exception>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.StopListener">
+            <summary>
+            停止监听器
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.Write(System.String)">
+            <summary>
+            写入数据并通知对方读取
+            </summary>
+            <param name="text"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.Read(System.String@)">
+            <summary>
+            手动读取数据
+            </summary>
+            <returns>读取到的字符串</returns>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.WaitRead(System.Int32,System.String@)">
+            <summary>
+            等待读取一个最新的数据
+            </summary>
+            <param name="millisecondsTimeout">等待的最长时间</param>
+            <param name="readText">如果等待成功,则返回最新数据</param>
+            <returns>返回读取状态</returns>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.WaitReceive(System.String,System.Int32,System.String@)">
+            <summary>
+            写入数据并且等待对方返回的数据
+            </summary>
+            <param name="text">写入数据</param>
+            <param name="receive">如果等待成功,则返回接收的数据</param>
+            <param name="millisecondsTimeout">等待的最长时间</param>
+            <returns>是否等待成功</returns>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.Clear">
+            <summary>
+            清空当前内存中数据
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.Clear(Ike.Standard.DataInteraction.SharedMemory.Identity)">
+            <summary>
+            清空指定一端内存中数据
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.GetProperty">
+            <summary>
+            获取当前实例属性值,用于DEBUG
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.DataInteraction.SharedMemory.Dispose">
+            <summary>
+            释放资源
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.Array">
+            <summary>
+            数组操作类
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Array.ConvertArray``1(System.String,System.Char,System.Func{System.String,``0})">
+            <summary>
+            泛型数组转换
+            </summary>
+            <typeparam name="T">数据类型</typeparam>
+            <param name="value">值</param>
+            <param name="split">分割符</param>
+            <param name="converter">转换方法,例如:  <see cref="M:System.Int32.Parse(System.String)"/></param>
+            <returns>转换结果</returns>
+        </member>
+        <member name="M:Ike.Standard.Array.CombineArrays``1(``0[][])">
+            <summary>
+            将多个相同类型的数组合并为一个数组
+            </summary>
+            <typeparam name="T">数组元素的类型。</typeparam>
+            <param name="arrays">需要合并的数组集合，支持传递任意数量的数组</param>
+            <returns>
+            返回包含所有输入数组元素的新数组，元素顺序与传入顺序保持一致
+            如果未传入任何数组，则返回一个空数组
+            </returns>
+            <remarks>
+            该方法允许传递可变数量的数组参数, 它首先计算所有数组的总长度，然后创建一个新的数组，并依次将输入数组中的元素复制到结果数组中
+            </remarks>
+        </member>
+        <member name="T:Ike.Standard.Calculate">
+            <summary>
+            计算类
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Calculate.GetAverageTime(System.DateTime[])">
+            <summary>
+            计算集合中的平均时间
+            </summary>
+            <param name="times"><see cref="T:System.DateTime"/>集合</param>
+            <returns></returns>
+        </member>
+        <member name="T:Ike.Standard.Console">
+            <summary>
+            控制台相关操作类
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Console.IsConsoleEnv">
+            <summary>
+            是否为控制台环境
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Console.Write(System.String,Ike.Standard.Structure.RGB)">
+            <summary>
+            将指定的字符以指定RGB颜色写入标准输出流
+            </summary>
+            <param name="value">写入标准输出流的字符串</param>
+            <param name="rgb">RGB值</param>
+        </member>
+        <member name="M:Ike.Standard.Console.Write(System.String,System.Byte,System.Byte,System.Byte)">
+            <summary>
+             <inheritdoc cref="M:Ike.Standard.Console.Write(System.String,Ike.Standard.Structure.RGB)" path="member/summary"/>
+            </summary>
+            <param name="value"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,Ike.Standard.Structure.RGB)" path="/param[@name='value']"/></param>
+            <param name="r">Red</param>
+            <param name="g">Green</param>
+            <param name="b">Bule</param>
+        </member>
+        <member name="M:Ike.Standard.Console.Write(System.String,System.String)">
+            <summary>
+            <inheritdoc cref="M:Ike.Standard.Console.Write(System.String,Ike.Standard.Structure.RGB)" path="member/summary"/>
+            </summary>
+            <param name="value"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,Ike.Standard.Structure.RGB)" path="/param[@name='value']"/></param>
+            <param name="hexColor"><inheritdoc cref="M:Ike.Standard.Convert.HexToRGB(System.String)" path="/param[@name='hexColor']"/></param>
+        </member>
+        <member name="M:Ike.Standard.Console.WriteLine(System.String,Ike.Standard.Structure.RGB)">
+            <summary>
+            写入带有指定 RGB 颜色的字符串并换行
+            </summary>
+            <param name="value"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,Ike.Standard.Structure.RGB)" path="/param[@name='value']"/> </param>
+            <param name="rgb"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,Ike.Standard.Structure.RGB)" path="/param[@name='rgb']"/></param>
+        </member>
+        <member name="M:Ike.Standard.Console.WriteLine(System.String,System.String)">
+            <summary>
+            <inheritdoc cref="M:Ike.Standard.Console.WriteLine(System.String,Ike.Standard.Structure.RGB)" path="member/summary"/>
+            </summary>
+            <param name="value"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,Ike.Standard.Structure.RGB)" path="/param[@name='value']"/></param>
+            <param name="hexColor"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,System.String)" path="/param[@name='hexColor']"/></param>
+        </member>
+        <member name="M:Ike.Standard.Console.WriteLine(System.String,System.Byte,System.Byte,System.Byte)">
+            <summary>
+            <inheritdoc cref="M:Ike.Standard.Console.WriteLine(System.String,Ike.Standard.Structure.RGB)" path="member/summary"/>
+            </summary>
+            <param name="value"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,Ike.Standard.Structure.RGB)" path="/param[@name='value']"/></param>
+            <param name="r"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,System.Byte,System.Byte,System.Byte)" path="/param[@name='r']"/></param>
+            <param name="g"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,System.Byte,System.Byte,System.Byte)" path="/param[@name='g']"/></param>
+            <param name="b"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,System.Byte,System.Byte,System.Byte)" path="/param[@name='b']"/> </param>
+        </member>
+        <member name="M:Ike.Standard.Console.Foreground(System.Byte,System.Byte,System.Byte)">
+            <summary>
+            设置控制台前景色
+            </summary>
+            <param name="r"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,System.Byte,System.Byte,System.Byte)" path="/param[@name='r']"/></param>
+            <param name="g"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,System.Byte,System.Byte,System.Byte)" path="/param[@name='g']"/></param>
+            <param name="b"><inheritdoc cref="M:Ike.Standard.Console.Write(System.String,System.Byte,System.Byte,System.Byte)" path="/param[@name='b']"/> </param>
+        </member>
+        <member name="M:Ike.Standard.Console.Foreground(Ike.Standard.Structure.RGB)">
+            <summary>
+            设置控制台前景色
+            </summary>
+            <param name="rgb"> <inheritdoc cref="M:Ike.Standard.Console.Write(System.String,Ike.Standard.Structure.RGB)" path="/param[@name='rgb']"/></param>
+        </member>
+        <member name="M:Ike.Standard.Console.ResetColor">
+            <summary>
+            重置前景色
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Console.InputPassword(System.String,System.Char,System.ConsoleColor)">
+            <summary>
+            以密码格式读取控制台输入的字符,按下回车结束输入
+            </summary>
+            <param name="prompt">提示文本</param>
+            <param name="maskChar">掩码字符,输出后代替明文密码的<see langword="char"/>字符</param>
+            <param name="maskColor">掩码字符的字体颜色</param>
+            <returns>键入的 <see langword="password"/> 字符串</returns>
+        </member>
+        <member name="T:Ike.Standard.Convert">
+            <summary>
+            数据转换类
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Convert.ConvertArrayToString(System.Object,System.String)">
+            <summary>
+            将数组转换为指定字符分割的字符串
+            </summary>
+            <param name="array">数组</param>
+            <param name="split">分隔符</param>
+            <returns>转换后的字符串</returns>
+        </member>
+        <member name="M:Ike.Standard.Convert.ConvertToBoolean(System.String)">
+            <summary>
+            字符串转bool
+            </summary>
+            <param name="value">字符串</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Convert.HexToRGB(System.String)">
+            <summary>
+            十六进制颜色转RGB
+            </summary>
+            <param name="hexColor">颜色字符串,如"#ec4c8c" 或 "ec4c8c"格式</param>
+            <returns></returns>
+            <exception cref="T:System.ArgumentException">值无效</exception>
+        </member>
+        <member name="M:Ike.Standard.Convert.RgbToHex(System.Byte,System.Byte,System.Byte)">
+            <summary>
+            RGB转十六进制格式颜色
+            </summary>
+            <param name="r">Red</param>
+            <param name="g">Green</param>
+            <param name="b">Bule</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Convert.RgbToHex(Ike.Standard.Structure.RGB)">
+            <summary>
+            RGB转十六进制格式颜色
+            </summary>
+            <param name="rgb">RGB颜色</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Convert.ToHex(Ike.Standard.Structure.RGB)">
+            <inheritdoc cref="M:Ike.Standard.Convert.RgbToHex(Ike.Standard.Structure.RGB)"/>
+        </member>
+        <member name="M:Ike.Standard.Convert.FileToBytes(System.String)">
+            <summary>
+            文件转<see  langword="byte[]"/>
+            </summary>
+            <param name="filePath">文件路径</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Convert.FileToStream(System.String)">
+            <summary>
+            文件转<see cref="T:System.IO.Stream"/>
+            </summary>
+            <param name="filePath">文件路径</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Convert.ColorToHex(System.Drawing.Color)">
+            <summary>
+            <see cref="T:System.Drawing.Color"/>转十六进制格式
+            </summary>
+            <param name="color">颜色</param>
+            <returns>如果<see cref="T:System.Drawing.Color"/>未初始化,则返回[#FFFFFF]</returns>
+        </member>
+        <member name="M:Ike.Standard.Convert.StringToBytes(System.String,System.Text.Encoding)">
+            <summary>
+            字符串转<see  cref="T:System.Byte"/>
+            </summary>
+            <param name="str">字符串</param>
+            <param name="encoding">编码</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Convert.ValueToEnum``1(System.Int32)">
+            <summary>
+            枚举数值转换为枚举值
+            </summary>
+            <typeparam name="T">泛型限定为<see cref="T:System.Enum"/>类型</typeparam>
+            <param name="value">值</param>
+            <returns></returns>
+            <exception cref="T:System.ArgumentException">参数异常</exception>
+        </member>
+        <member name="M:Ike.Standard.Convert.NameToEnum``1(System.String)">
+            <summary>
+            根据枚举名称获取枚举值
+            </summary>
+            <typeparam name="T">泛型限定为<see cref="T:System.Enum"/>类型</typeparam>
+            <param name="value">枚举的名称</param>
+            <returns>对应的枚举值</returns>
+            <exception cref="T:System.ArgumentException">如果输入的字符串不是枚举中的有效名称，则抛出异常</exception>
+        </member>
+        <member name="T:Ike.Standard.Cryption">
+            <summary>
+            加解密操作
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Cryption.XOREncryption(System.Int64,System.Int64)">
+            <summary>
+            异或数字,使用同一个方法进行加解密
+            </summary>
+            <param name="value">加密/解密值</param>
+            <param name="key">加密/解密<see  langword="key"></see></param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Cryption.RandomSeed">
+            <summary>
+            生成随机种子
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="F:Ike.Standard.Cryption.aesKeyByteLength">
+            <summary>
+            AES加密Key支持的字节长度
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Cryption.AesEncrypt(System.String,System.String)">
+            <summary>
+            AES加密字符串
+            </summary>
+            <param name="text">加密的字符串</param>
+            <param name="key">秘钥,只能使用<see langword="16,24,32"/>字节长度的字符串作为秘钥</param>
+            <returns>AES加密密文</returns>
+            <exception cref="T:System.ArgumentNullException"></exception>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Ike.Standard.Cryption.AesDecrypt(System.String,System.String)">
+            <summary>
+            AES解密字符串
+            </summary>
+            <param name="ciphertext">密文</param>
+            <param name="key">秘钥,只能使用<see langword="16,24,32"/>字节长度的字符串作为秘钥</param>
+            <returns></returns>
+            <exception cref="T:System.ArgumentNullException"></exception>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Ike.Standard.Cryption.AesFileEncrypt(System.String,System.String,System.String)">
+            <summary>
+            AES加密文件
+            </summary>
+            <param name="sourceFile">待加密的文件的完整路径</param>
+            <param name="outputFile">加密后的文件的完整路径</param>
+            <param name="secretKey">秘钥,只能使用<see langword="16,24,32"/>字节长度的字符串作为秘钥</param>
+        </member>
+        <member name="M:Ike.Standard.Cryption.AesFileDecrypt(System.String,System.String,System.String)">
+            <summary>
+            AES文件解密
+            </summary>
+            <param name="sourceFile">加密文件路径</param>
+            <param name="outputFile">解密后储存路径</param>
+            <param name="secretKey">秘钥,只能使用<see langword="16,24,32"/>字节长度的字符串作为秘钥</param>
+            <returns></returns>
+        </member>
+        <member name="T:Ike.Standard.DynamicQueue`1">
+            <summary>
+            动态队列类，支持用户自定义类型和消费逻辑,基于<see  cref="T:System.Collections.Concurrent.BlockingCollection`1"/>实现
+            </summary>
+            <typeparam name="T">队列中的元素类型</typeparam>
+        </member>
+        <member name="T:Ike.Standard.DynamicQueue`1.Type">
+            <summary>
+            队列行为
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DynamicQueue`1.Type.FIFO">
+            <summary>
+            先进先出，即先添加的元素会先被移除
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DynamicQueue`1.Type.LIFO">
+            <summary>
+            后进先出，即后添加的元素会先被移除
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DynamicQueue`1._collection">
+            <summary>
+            队列对象
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DynamicQueue`1._consumerAction">
+            <summary>
+            消费队列调用函数
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.DynamicQueue`1._startConsuming">
+            <summary>
+            是否开始消费队列
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.DynamicQueue`1.PauseAdd">
+            <summary>
+            获取或设置是否暂停添加到队列
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.DynamicQueue`1.Count">
+            <summary>
+            获取队列数量
+            </summary>
+        </member>
+        <member name="E:Ike.Standard.DynamicQueue`1.ItemConsumed">
+            <summary>
+            当消费一个元素时触发的事件
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.DynamicQueue`1.#ctor(System.Action{`0},Ike.Standard.DynamicQueue{`0}.Type,System.Int32)">
+            <summary>
+            构造函数，初始化队列和可选的消费函数
+            </summary>
+            <param name="consumerAction">消费函数（可选）,也可以订阅<see cref="E:Ike.Standard.DynamicQueue`1.ItemConsumed"/>事件进行消费 </param>
+            <param name="type">队列消费行为</param>
+            <param name="boundedCapacity">队列最大长度限制,0表示无限制</param>
+        </member>
+        <member name="M:Ike.Standard.DynamicQueue`1.StartConsuming">
+            <summary>
+            开始消费队列中的元素
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.DynamicQueue`1.Add(`0)">
+            <summary>
+            向队列中添加一个元素
+            </summary>
+            <param name="item">要添加的元素</param>
+        </member>
+        <member name="M:Ike.Standard.DynamicQueue`1.CompleteAdding">
+            <summary>
+            标记队列为完成状态,调用后表示此队列不接收任何添加
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.DynamicQueue`1.SetConsumerAction(System.Action{`0})">
+            <summary>
+            设置消费队列函数
+            </summary>
+            <param name="consumerAction">触发队列消费时执行</param>
+        </member>
+        <member name="T:Ike.Standard.Extensions">
+            <summary>
+            扩展方法类
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Extensions.ToEnum``1(System.String)">
+            <inheritdoc cref="M:Ike.Standard.Convert.NameToEnum``1(System.String)"/>
+        </member>
+        <member name="M:Ike.Standard.Extensions.ToEnum``1(System.Int32)">
+            <inheritdoc cref="M:Ike.Standard.Convert.ValueToEnum``1(System.Int32)"/>
+        </member>
+        <member name="M:Ike.Standard.Extensions.ToBytes(System.String,System.Text.Encoding)">
+            <inheritdoc cref="M:Ike.Standard.Convert.StringToBytes(System.String,System.Text.Encoding)"/>
+        </member>
+        <member name="M:Ike.Standard.Extensions.ToHex(System.Drawing.Color)">
+            <inheritdoc cref="M:Ike.Standard.Convert.ColorToHex(System.Drawing.Color)"/>
+        </member>
+        <member name="M:Ike.Standard.Extensions.ExtractString(System.String,System.String,System.String)">
+            <inheritdoc cref="M:Ike.Standard.Text.ExtractString(System.String,System.String,System.String)"/> 
+        </member>
+        <member name="M:Ike.Standard.Extensions.ConvertToBoolean(System.String)">
+            <inheritdoc cref="M:Ike.Standard.Convert.ConvertToBoolean(System.String)"/>
+        </member>
+        <member name="M:Ike.Standard.Extensions.Between(System.DateTime,System.DateTime,System.DateTime)">
+            <summary>
+            检查值是否在<paramref name="minValue"/>和<paramref name="maxValue"/>之间(不包括<paramref name="minValue"/>)
+            </summary>
+            <param name="this">this</param>
+            <param name="minValue">时间段起始值</param>
+            <param name="maxValue">时间段结束值</param>
+            <returns>如果值介于<paramref name="minValue"/>和<paramref name="maxValue"/>之间，则为<see langword="true"></see>，否则为<see langword="false"></see></returns>
+            <remarks>
+            [<see langword="2024年9月24日11:02:32" />]
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.Extensions.SafeCount``1(System.Collections.Generic.IEnumerable{``0})">
+            <summary>
+            安全地获取 <see cref="T:System.Collections.Generic.IEnumerable`1"/> 中的元素数量，如果为 <see langword="null"/> 则返回 <see langword="0"/>
+            </summary>
+            <typeparam name="T">集合中元素的类型</typeparam>
+            <param name="source">要检查的集合</param>
+            <returns>集合中的元素数量</returns>
+        </member>
+        <member name="M:Ike.Standard.Extensions.IsNullOrEmpty``1(System.Collections.Generic.IEnumerable{``0})">
+            <summary>
+            判断 <see cref="T:System.Collections.Generic.IEnumerable`1"/> 是否为空或为 <see langword="null"/>
+            </summary>
+            <typeparam name="T">集合中元素的类型</typeparam>
+            <param name="source">要检查的集合</param>
+            <returns>如果集合为空或为 <see langword="null"/>，返回 <see langword="true"/>；否则返回 <see langword="false"/></returns>
+        </member>
+        <member name="M:Ike.Standard.Extensions.AtomicAdd(System.Int32@,System.Int32)">
+            <summary>
+            对32位整数执行原子加法操作
+            </summary>
+            <param name="location">要进行原子操作的变量引用</param>
+            <param name="value">要增加的值（可为负数）</param>
+            <returns>加法操作完成后内存中的最新值</returns>
+            <exception cref="T:System.NullReferenceException">当<paramref name="location"/>引用无效时可能抛出</exception>
+            <remarks>
+            <para>此方法是 <see cref="M:System.Threading.Interlocked.Add(System.Int32@,System.Int32)"/> 的扩展方法封装</para>
+            <para>适用于多线程环境下需要原子更新整数值的场景</para>
+            <para>注意：对于频繁竞争的情况，应考虑其他同步机制</para>
+            [<see langword="2025年4月29日09:33:52" />]
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.Extensions.AtomicIncrement(System.Int32@)">
+            <summary>
+            对32位整数执行原子自增操作
+            </summary>
+            <param name="location">要进行原子操作的变量引用</param>
+            <returns>自增操作完成后内存中的最新值</returns>
+            <exception cref="T:System.NullReferenceException">当location引用无效时可能抛出</exception>
+            <remarks>
+            <para>此方法是 <see cref="M:System.Threading.Interlocked.Increment(System.Int32@)"/> 的扩展方法封装</para>
+            <para>适用于多线程环境下需要原子递增整数值的场景</para>
+            <para>注意：对于频繁竞争的情况，应考虑其他同步机制</para>
+            [<see langword="2025年4月29日09:33:52" />]
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.Extensions.AtomicSubtract(System.Int32@,System.Int32)">
+            <summary>
+            对32位整数执行原子减法操作
+            </summary>
+            <param name="location">要进行原子操作的变量引用</param>
+            <param name="value">要减去的值（可为负数）</param>
+            <returns>减法操作完成后内存中的最新值</returns>
+            <exception cref="T:System.NullReferenceException">当location引用无效时可能抛出</exception>
+            <remarks>
+            <para>此方法通过 <see cref="M:System.Threading.Interlocked.Add(System.Int32@,System.Int32)"/> 实现线程安全的减法操作</para>
+            <para>适用于多线程环境下需要原子减少整数值的场景</para>
+            <para>注意：对于频繁竞争的情况，应考虑其他同步机制</para>
+            [<see langword="2025年4月29日09:33:52" />]
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.Extensions.AtomicDecrement(System.Int32@)">
+            <summary>
+            对32位整数执行原子自减操作
+            </summary>
+            <param name="location">要进行原子操作的变量引用</param>
+            <returns>自减操作完成后内存中的最新值</returns>
+            <exception cref="T:System.NullReferenceException">当location引用无效时可能抛出</exception>
+            <remarks>
+            <para>此方法是 <see cref="M:System.Threading.Interlocked.Decrement(System.Int32@)"/> 的扩展方法封装</para>
+            <para>适用于多线程环境下需要原子递减整数值的场景</para>
+            <para>注意：对于频繁竞争的情况，应考虑其他同步机制</para>
+            [<see langword="2025年4月29日09:33:52" />]
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.Extensions.AtomicAdd(System.Int64@,System.Int64)">
+            <summary>
+            对64位整数执行原子加法操作
+            </summary>
+            <param name="location">要进行原子操作的变量引用</param>
+            <param name="value">要增加的值（可为负数）</param>
+            <returns>加法操作完成后内存中的最新值</returns>
+            <exception cref="T:System.NullReferenceException">当location引用无效时可能抛出</exception>
+            <remarks>
+            <para>此方法是 <see cref="M:System.Threading.Interlocked.Add(System.Int64@,System.Int64)"/> 的扩展方法封装</para>
+            <para>适用于多线程环境下需要原子更新长整数值的场景</para>
+            <para>注意：在32位系统上，此操作不是原子性的</para>
+            [<see langword="2025年4月29日09:33:52" />]
+            </remarks>
+        </member>
+        <member name="T:Ike.Standard.FileDir">
+            <summary>
+            文件及目录相关
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.FileDir.GetResourceToFile(System.String,System.String)">
+            <summary>
+            将程序内部镶嵌的资源文件保存包指定路径
+            </summary>
+            <param name="resPath">资源文件路径,格式为: [namespace.Res.source.png] 以'.'分割资源子级</param>
+            <param name="outputPath">资源文件保存到的路径</param>
+            <returns>写出后判断文件是否存在,存在则为<see langword="true"/>,反之为<see langword="false"/></returns>
+            <exception cref="T:System.IO.FileNotFoundException"></exception>
+        </member>
+        <member name="M:Ike.Standard.FileDir.GetFileSHA256(System.String)">
+            <summary>
+            获取指定文件SHA256哈希值
+            </summary>
+            <param name="filePath">文件路径</param>
+            <returns>文件的哈希值</returns>
+            <exception cref="T:System.IO.FileNotFoundException">文件未找到</exception>
+        </member>
+        <member name="M:Ike.Standard.FileDir.IntPtrToFile(System.IntPtr,System.Int32,System.String)">
+            <summary>
+            指针数据写入Bin文件
+            </summary>
+            <param name="intPtr">指针</param>
+            <param name="length">数据长度</param>
+            <param name="filePath">保存路径</param>
+            <returns></returns>
+            <exception cref="T:System.ArgumentException"></exception>
+        </member>
+        <member name="M:Ike.Standard.FileDir.LoadBinFile(System.String)">
+            <summary>
+            Bin文件加载到指针
+            </summary>
+            <param name="filePath">文件路径</param>
+            <returns>指向新分配内存的指针,使用完成后必须使用<see cref="M:System.Runtime.InteropServices.Marshal.FreeHGlobal(System.IntPtr)"/>方法释放该内存</returns>
+            <exception cref="T:System.IO.FileNotFoundException"></exception>
+        </member>
+        <member name="M:Ike.Standard.FileDir.AppendTextMMF(System.String,System.String,System.Text.Encoding)">
+            <summary>
+            追加文本到文件,如果文件不存在则会创建文件,使用<see cref="T:System.IO.MemoryMappedFiles.MemoryMappedFile"/>方式打开进行写入,适用于超大文件追加写入
+            </summary>
+            <param name="text">追加的文本</param>
+            <param name="filePath">文件路径</param>
+            <param name="encoding">编码格式</param>
+        </member>
+        <member name="M:Ike.Standard.FileDir.ReadinessFileDirectory(System.String)">
+            <summary>
+            准备文件目录,传递文件路径,如果不存在则创建这个文件路目录
+            </summary>
+            <param name="filePath">文件路径</param>
+        </member>
+        <member name="M:Ike.Standard.FileDir.GetFileCreationTimeOrder(System.String,System.String,System.IO.SearchOption)">
+            <summary>
+            获取文件夹内文件,按照创建日期排序
+            </summary>
+            <param name="directoryPath">目标文件夹</param>
+            <param name="search">通配符匹配文件</param>
+            <param name="select">选择查询目录</param>
+            <exception cref="T:System.IO.DirectoryNotFoundException"></exception>
+        </member>
+        <member name="M:Ike.Standard.FileDir.GetFileWriteTimeOrder(System.String,System.String,System.IO.SearchOption)">
+            <summary>
+            获取文件夹内文件,按照写入日期排序
+            </summary>
+            <param name="directoryPath">目标文件夹</param>
+            <param name="search">通配符匹配文件</param>
+            <param name="select">选择查询目录</param>
+            <returns></returns>
+            <exception cref="T:System.IO.DirectoryNotFoundException"></exception>
+        </member>
+        <member name="M:Ike.Standard.FileDir.GetFileLastWriteTimeOrder(System.String,System.String,System.IO.SearchOption)">
+            <summary>
+            获取文件夹内文件,按照最后修改文件的日期排序
+            </summary>
+            <param name="directoryPath">目标文件夹</param>
+            <param name="search">通配符匹配文件</param>
+            <param name="select">选择查询目录</param>
+            <returns></returns>
+            <exception cref="T:System.IO.DirectoryNotFoundException"></exception>
+        </member>
+        <member name="M:Ike.Standard.FileDir.GetIniSectionNames(System.String)">
+            <summary>
+            获取<see langword="ini"/>文件中所有的<see langword="Section"/>
+            </summary>
+            <param name="filePath"><see langword="ini"/>文件路径</param>
+            <returns></returns>
+            <exception cref="T:System.IO.FileNotFoundException"></exception>
+        </member>
+        <member name="M:Ike.Standard.FileDir.GetIniSectionKeyValues(System.String,System.String)">
+            <summary>
+            获取<see langword="ini"/>文件指定<see langword="Section"/>下的所有<see langword="Key"/>和<see langword="Value"/>
+            </summary>
+            <param name="filePath">文件路径</param>
+            <param name="sectionName">要获取的<see langword="Section"/></param>
+            <returns></returns>
+            <exception cref="T:System.IO.FileNotFoundException"></exception>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="M:Ike.Standard.FileDir.GetIniAllKeyValues(System.String)">
+            <summary>
+            获取<see langword="ini"/>文件中所有的<see langword="Key"/>和<see langword="Value"/>
+            </summary>
+            <param name="filePath">文件路径</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.FileDir.CompareFileContent(System.String,System.String)">
+            <summary>
+            使用<seealso cref="T:System.Security.Cryptography.SHA256"/>哈希算法比较两个文件是否相同
+            </summary>
+            <param name="sourceFile">原文件路径</param>
+            <param name="compareFile">比较文件路径</param>
+            <returns>如果文件内容相同,则返回 <see langword="true"/>;反之则返回 <see langword="false"/></returns>
+        </member>
+        <member name="M:Ike.Standard.FileDir.GetFileHashValue(System.String)">
+            <summary>
+            获取文件哈希值,使用<seealso cref="T:System.Security.Cryptography.SHA256"/>算法
+            </summary>
+            <param name="filePath">文件路径</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.FileDir.IniRead(System.String,System.String,System.String,System.String,System.Text.Encoding,System.Int32)">
+            <summary>
+            指定编码格式读取INI内容
+            </summary>
+            <param name="section">要检索的键所在的节名称</param>
+            <param name="key">要检索的项的名称</param>
+            <param name="def">如果在文件中找不到指定的键，则返回的默认值</param>
+            <param name="filePath">INI 文件的完整路径</param>
+            <param name="encoding">指定编码读取</param>
+            <param name="bufferSize">缓冲区大小,用于保存返回的字符串,如果缓存区小于实际内容大小,则会返回不完整的内容</param>
+            <remarks>
+              <list type="bullet">
+                <item>如果找不到指定的键,则返回默认值<paramref name="def"/></item>
+                <item>如果找到指定的键,但其值为空字符串,则返回空字符串</item>
+                <item>如果 INI 文件或指定的节和键不存在,或者发生其他错误,函数将返回空字符串</item>
+              </list>
+            </remarks>
+            <returns>从 INI 文件中检索到的字符串值,如果找不到指定的键,则返回默认值<paramref name="def"/></returns>
+        </member>
+        <member name="M:Ike.Standard.FileDir.IniRead(System.String,System.String,System.String,System.String,System.Text.Encoding,System.Int32,System.Boolean)">
+            <summary>
+            指定编码格式读取INI内容
+            </summary>
+            <param name="section">要检索的键所在的节名称</param>
+            <param name="key">要检索的项的名称</param>
+            <param name="def">如果在文件中找不到指定的键，则返回的默认值</param>
+            <param name="filePath">INI 文件的完整路径</param>
+            <param name="encoding">指定编码读取</param>
+            <param name="bufferSize">缓冲区大小,用于保存返回的字符串,如果缓存区小于实际内容大小,则会返回不完整的内容</param>
+            <param name="isWriteDefValue">如果读取数据为空是,是否将默认数据写入文件</param>
+            <remarks>
+              <list type="bullet">
+                <item>如果找不到指定的键,则返回默认值<paramref name="def"/></item>
+                <item>如果找到指定的键,但其值为空字符串,则返回空字符串</item>
+                <item>如果 INI 文件或指定的节和键不存在,或者发生其他错误,函数将返回空字符串</item>
+              </list>
+            </remarks>
+            <returns>从 INI 文件中检索到的字符串值,如果找不到指定的键,则返回默认值<paramref name="def"/></returns>
+        </member>
+        <member name="M:Ike.Standard.FileDir.ReadIniValue(System.String,System.String,System.String,System.String)">
+            <summary>
+            直接遍历文件读取INI指定键值
+            </summary>
+            <param name="section">数据部分</param>
+            <param name="key">键</param>
+            <param name="defAult">如果读取失败,则返回这个默认值</param>
+            <param name="iniPath">INI文件路径</param>
+            <returns>读取成功返回读取值,失败则返回默认值</returns>
+        </member>
+        <member name="M:Ike.Standard.FileDir.IniReadToInt(System.String,System.String,System.Int32,System.String,System.Text.Encoding,System.Int32)">
+            <summary>
+            指定编码格式读取INI中 <see cref="T:System.Int32"></see> 数据
+            </summary>
+            <param name="section">要检索的键所在的节名称</param>
+            <param name="key">要检索的项的名称</param>
+            <param name="def">如果在文件中找不到指定的键，则返回的默认值</param>
+            <param name="filePath">INI 文件的完整路径</param>
+            <param name="encoding">指定编码读取</param>
+            <param name="bufferSize">缓冲区大小,用于保存返回的字符串,如果缓存区小于实际内容大小,则会返回不完整的内容</param>
+            <returns>从 INI 文件中检索到的字符串值,如果找不到指定的键,则返回默认值<paramref name="def"/></returns>
+        </member>
+        <member name="M:Ike.Standard.FileDir.IniReadToDouble(System.String,System.String,System.Double,System.String,System.Text.Encoding,System.Int32)">
+            <summary>
+            指定编码格式读取INI中 <see cref="T:System.Double"></see> 数据
+            </summary>
+            <param name="section">要检索的键所在的节名称</param>
+            <param name="key">要检索的项的名称</param>
+            <param name="def">如果在文件中找不到指定的键，则返回的默认值</param>
+            <param name="filePath">INI 文件的完整路径</param>
+            <param name="encoding">指定编码读取</param>
+            <param name="bufferSize">缓冲区大小,用于保存返回的字符串,如果缓存区小于实际内容大小,则会返回不完整的内容</param>
+            <returns>从 INI 文件中检索到的字符串值,如果找不到指定的键,则返回默认值<paramref name="def"/></returns>
+        </member>
+        <member name="M:Ike.Standard.FileDir.IniWrite(System.String,System.String,System.Object,System.String,System.Text.Encoding)">
+            <summary>
+            指定编码格式写入INI内容
+            </summary>
+            <param name="section">要写入的键所在的节名称</param>
+            <param name="key">要写入的项的名称</param>
+            <param name="value">要写入的项的新字符串,通过 <see cref="M:System.Object.ToString"/> 方法转为字符串</param>
+            <param name="filePath">INI 文件的完整路径</param>
+            <param name="encoding">指定编码写入</param>
+            <remarks>
+            <list type="bullet">
+            <item>如果指定的 INI 文件不存在,此函数会创建文件</item>
+            <item>如果指定的键已经存在,此函数会更新键的值</item>
+            <item>如果 INI 文件中指定的节和键不存在,此函数会创建它们</item>
+            </list>
+            </remarks>
+            <returns>如果写入成功,则返回 <seealso langword="true"/>;否则,返回 <seealso langword="false"/></returns>
+        </member>
+        <member name="M:Ike.Standard.FileDir.DirectoryCopy(System.String,System.String,System.Boolean)">
+            <summary>
+            目录复制
+            </summary>
+            <param name="sourceDirName">原目录</param>
+            <param name="destDirName">目标目录</param>
+            <param name="copySubDirs">是否复制子目录</param>
+        </member>
+        <member name="T:Ike.Standard.Ftp">
+            <summary>
+            FTP 操作类
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.Ftp.ResponseInfo">
+            <summary>
+            资源信息结构
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Ftp.ResponseInfo.IsFile">
+            <summary>
+            是否文件
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Ftp.ResponseInfo.Limits">
+            <summary>
+            权限
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Ftp.ResponseInfo.Size">
+            <summary>
+            大小
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Ftp.ResponseInfo.Modification">
+            <summary>
+            修改时间
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Ftp.ResponseInfo.Name">
+            <summary>
+            名称
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Ftp.#ctor(System.String,System.String,System.String)">
+            <summary>
+            初始化
+            </summary>
+            <param name="ftpServerIP">IP[192.168.99.216:2121]</param>
+            <param name="ftpUserID">用户名</param>
+            <param name="ftpPassword">密码</param>
+        </member>
+        <member name="P:Ike.Standard.Ftp.CurrentDirectory">
+            <summary>
+            获取或设置当前FTP中的工作目录
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Ftp.CDIn(System.String)">
+            <summary>
+            进入FTP当前工作目录下的子目录
+            </summary>
+            <param name="directoryName"></param>
+        </member>
+        <member name="M:Ike.Standard.Ftp.CDOut(System.Int32)">
+            <summary>
+            返回FTP当前工作目录的父目录
+            </summary>
+            <param name="level">返回上级目录的层次</param>
+        </member>
+        <member name="M:Ike.Standard.Ftp.Connect(System.String)">
+            <summary>
+            连接ftp,完整的Url
+            </summary>
+            <param name="url"></param>
+        </member>
+        <member name="M:Ike.Standard.Ftp.UpdataUser(System.String,System.String,System.String)">
+            <summary>
+            更新用户身份
+            </summary>
+            <param name="ftpServerIP">IP[192.168.99.216:2121]</param>
+            <param name="ftpUserID">用户名</param>
+            <param name="ftpPassword">密码</param>
+        </member>
+        <member name="M:Ike.Standard.Ftp.GetInfo(System.String)">
+            <summary>
+            解析资源信息
+            </summary>
+            <param name="line">资源文件或目录的详细信息</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.GetResponseInfo(System.String)">
+            <summary>
+            获取指定目录下资源信息
+            </summary>
+            <param name="ftpPath">FTP目录</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.GetFileList">
+            <summary>
+            获得当前工作目录下文件列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.GetFileList(System.String)">
+            <summary>
+            获取FTP指定目录下文件列表
+            </summary>
+            <param name="ftpPath">FTP目录路径</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.GetDirectoryList">
+            <summary>
+            获得当前工作目录下子目录列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.GetDirectoryList(System.String)">
+            <summary>
+            获取FTP指定目录下目录列表
+            </summary>
+            <param name="ftpPath">FTP目录路径</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.GetResponse(System.String,System.String)">
+            <summary>
+            获取服务端指定路径的资源信息
+            </summary>
+            <param name="ftpPath">FTP目录完整路径</param>
+            <param name="WRMethods">常量方法[LIST,NLST]</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.CheckDirectory">
+            <summary>
+            判断FTP当前工作目录是否存在
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.CheckDirectory(System.String)">
+            <summary>
+            判断FTP目录是否存在
+            </summary>
+            <param name="ftpPath"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.Upload(System.String,System.IProgress{System.Double})">
+            <summary>
+            上传文件到当前工作目录
+            </summary>
+            <param name="filePath">本地文件所在路径</param>
+            <param name="progress">上传进度</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.Upload(System.String,System.String,System.IProgress{System.Double})">
+            <summary>
+            上传文件
+            </summary>
+            <param name="filePath">本地文件所在路径</param>
+            <param name="ftpPath">FTP目录路径</param>
+            <param name="progress">上传进度</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.Upload(System.String,System.String,System.String,System.IProgress{System.Double})">
+            <summary>
+            上传文件
+            </summary>
+            <param name="filePath">本地文件所在路径</param>
+            <param name="ftpPath">FTP目录路径</param>
+            <param name="ftpFileName">FTP文件名称</param>
+            <param name="progress">上传进度</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.UploadDirectory(System.String,System.String,System.String)">
+            <summary>
+            上传本地目录到FTP
+            </summary>
+            <param name="currDirectory">本地目录</param>
+            <param name="ftpPath">FTP目录</param>
+            <param name="search">上传文件的文件名通配符匹配,[示例:只上传png文件:(*.png)]</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.Download(System.String)">
+            <summary>
+            下载文件(默认下载到程序根目录中)[例:("/One/Bi.pbix")]
+            </summary>
+            <param name="ftpFilePath">文件在FTP中位置,根目录开始计算</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.Download(System.String,System.String,System.Int32)">
+            <summary>
+            下载文件[例:("/One/Bi.pbix", @"C:\Users\Administrator\Desktop\Down.PBIX")]
+            </summary>
+            <param name="ftpFilePath">文件在FTP中位置,根目录开始计算</param>
+            <param name="downFilePath">文件下载到目录</param>
+            <param name="fileSize">文件大小,未知则默认</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.Download(System.String,System.String,System.String,System.String,System.Int32)">
+            <summary>
+            下载文件
+            </summary>
+            <param name="ftpFilePath">文件在FTP中目录,初始目录留空即可</param>
+            <param name="ftpFileName">文件在FTP中名称</param>
+            <param name="downFilePath">文件下载到本地的目录</param>
+            <param name="downFileName">文件下载到本地的名称</param>
+            <param name="bufferSize">缓存区大小</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.DownloadDirectory(System.String,System.String)">
+            <summary>
+            下载FTP中文件夹
+            </summary>
+            <param name="ftpPath">FTP目录</param>
+            <param name="downloadDirectory">下载到本地的目录</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.CreateDirectory(System.String)">
+            <summary>
+            创建FTP目录
+            </summary>
+            <param name="ftpPath">目录名</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.DeleteFile(System.String,System.Boolean)">
+            <summary>
+            删除FTP指定文件
+            </summary>
+            <param name="ftpFilePath">FTP文件所在位置,如果<paramref name="isCurrenWorkDir"/>为<see langword="true"></see>,那么此参数就应该设为工作目录下的文件名,反之则是FTP完整的文件路径</param>
+            <param name="isCurrenWorkDir">是否在当前工作目录下执行</param>
+            <returns>执行结果</returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.DeleteDirectory(System.String)">
+            <summary>
+            删除FTP目录
+            </summary>
+            <param name="ftpPath">FTP目录</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Ftp.RenameFile(System.String,System.String,System.Boolean)">
+            <summary>
+            重命名 FTP 服务器上的文件
+            </summary>
+            <param name="ftpFilePath">FTP 服务器上的文件路径,如果<paramref name="isCurrenWorkDir"/>为<see langword="true"></see>,那么此参数就应该设为工作目录下的文件名,反之则是FTP完整的文件路径</param>
+            <param name="newFileName">新的文件名</param>
+            <param name="isCurrenWorkDir">是否在当前工作目录下执行</param>
+            <returns>重命名是否成功</returns>
+        </member>
+        <member name="T:Ike.Standard.GetInfo">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.GetInfo.GetEnumFlagsAsStringArray``1(``0)">
+            <summary>
+            返回表示所提供标志中显式设置的枚举值的字符串数组
+            </summary>
+            <typeparam name="T">枚举类型</typeparam>
+            <param name="enumValue">一个或多个枚举值的组合[使用位运算功能,定义为标志位枚举，并显式赋值]</param>
+            <returns>一个字符串数组，对应于显式设置的枚举值</returns>
+            <exception cref="T:System.ArgumentException">如果T不是枚举类型</exception>
+        </member>
+        <member name="M:Ike.Standard.GetInfo.GetEnumFlagsAsEnumArray``1(``0)">
+            <summary>
+            返回表示所提供标志中显式设置的枚举值的枚举数组
+            </summary>
+            <typeparam name="T">枚举类型</typeparam>
+            <param name="enumValue">一个或多个枚举值的组合[使用位运算功能,定义为标志位枚举，并显式赋值]</param>
+            <returns>一个枚举数组，对应于显式设置的枚举值</returns>
+            <exception cref="T:System.ArgumentException">如果T不是枚举类型</exception>
+        </member>
+        <member name="T:Ike.Standard.Ini.IniSectionAttribute">
+            <summary>
+            定义节名特性
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Ini.IniSectionAttribute.SectionName">
+            <summary>
+            节点名称
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Ini.IniSectionAttribute.#ctor(System.String)">
+            <summary>
+            定义节名特性
+            </summary>
+            <param name="sectionName"></param>
+        </member>
+        <member name="T:Ike.Standard.Ini.IniKeyAttribute">
+            <summary>
+            重定向节点键名特性
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Ini.IniKeyAttribute.KeyName">
+            <summary>
+            键名称
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Ini.IniKeyAttribute.#ctor(System.String)">
+            <summary>
+            重定向节点键名特性
+            </summary>
+            <param name="keyName"></param>
+        </member>
+        <member name="T:Ike.Standard.Ini.IniConfigManager`1">
+            <summary>
+            Ini配置档读写器
+            </summary>
+            <typeparam name="T">配置档实例</typeparam>
+        </member>
+        <member name="P:Ike.Standard.Ini.IniConfigManager`1.Data">
+            <summary>
+            配置档对象实例,每次调用<see cref="M:Ike.Standard.Ini.IniConfigManager`1.Load"/>时会同步更新此实例,调用<see cref="M:Ike.Standard.Ini.IniConfigManager`1.Save"/>则保持此实例到文件
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Ini.IniConfigManager`1.split">
+            <summary>
+            数组分隔符
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Ini.IniConfigManager`1._filePath">
+            <summary>
+            配置档路径
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Ini.IniConfigManager`1._sectionMappings">
+            <summary>
+            属性映射关系
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Ini.IniConfigManager`1.encoding">
+            <summary>
+            配置文档读写编码
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Ini.IniConfigManager`1.types">
+            <summary>
+            支持的数据类型
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Ini.IniConfigManager`1.#ctor(System.String,System.Text.Encoding)">
+            <summary>
+            INI配置管理器构造函数
+            <example>
+            <para>1. ini配置文档结构
+            <code>
+            [Test]
+            IP=127.0.0.1
+            Port=8080
+            Open=True
+            TestIntArr = 2,4,6,8,12,34,45,0,-1
+            
+            [TestKey]
+            KeyName=The Key in the file is KeyName
+            </code>
+            </para>
+            <para>2. 定义配置类(结构与Ini保持文档一致)：</para>
+            <code>
+            public class IniData
+            {
+                [IniSection("Test")]
+                <see langword="public"/> string IP <see langword="get"/>; <see langword="set"/>; } = "127.0.0.1";
+            
+                [IniSection("Test")]
+                <see langword="public"/> int Port { <see langword="get"/>; <see langword="set"/>; } = 5200;
+            
+                [IniSection("Test")]
+                <see langword="public"/> bool Open { <see langword="get"/>; <see langword="set"/>; } = true;
+            
+                [IniSection("Test")]
+                <see langword="public"/> int[] TestIntArr { <see langword="get"/>; <see langword="set"/>; } = new int[] { 2, 4, 6, 8, 12, 34, 45, 0, -1 };
+            
+                [IniSection("TestKey")]
+                [IniKey("KeyName")]
+                <see langword="public"/> string Temp { <see langword="get"/>; <see langword="set"/>; } = "The Key in the file is KeyName";
+            }
+            </code>
+            
+            <para>3. 使用示例：</para>
+            <code>
+            // 初始化配置管理器
+            IniConfigManager&lt;IniData&gt; configManager = new IniConfigManager&lt;IniData&gt;("F:\\Desktop\\test.ini");
+            // 加载配置
+            configManager.Load();
+            // 修改配置数据
+            configManager.Data.Port = 5555;
+            // 保存配置
+            configManager.Save();
+            </code>
+            </example>
+            </summary>
+            <param name="filePath">配置档路径</param>
+            <param name="encoding">配置档读写编码,默认使用<see cref="P:System.Text.Encoding.UTF8"/></param>
+            <exception cref="T:System.ArgumentNullException"></exception>
+        </member>
+        <member name="M:Ike.Standard.Ini.IniConfigManager`1.BuildSectionMappings">
+            <summary>
+            构建INI文件节与类属性的映射关系
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Ini.IniConfigManager`1.GetPropertyValueForIni(System.Reflection.PropertyInfo,`0)">
+            <summary>
+            获取属性值并格式化为INI文件可接受的字符串
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Ini.IniConfigManager`1.SetPropertyValue(`0,System.Reflection.PropertyInfo,System.String)">
+            <summary>
+            设置属性值（支持类型转换）
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Ini.IniConfigManager`1.SupportedTypes">
+            <summary>
+            支持的数据类型
+            </summary>
+            <returns>数据类型集合</returns>
+        </member>
+        <member name="M:Ike.Standard.Ini.IniConfigManager`1.Save(`0)">
+            <summary>
+            保存配置到INI文件
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Ini.IniConfigManager`1.Save">
+            <summary>
+            保存当前配置档实例到INI文件
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Ini.IniConfigManager`1.Load(System.String)">
+            <summary>
+            从指定INI文件加载配置
+            </summary>
+            <param name="filePath">配置档路径</param>
+            <returns>配置档实例对象</returns>
+            <exception cref="T:System.IO.FileNotFoundException"></exception>
+        </member>
+        <member name="M:Ike.Standard.Ini.IniConfigManager`1.Load">
+            <summary>
+            从当前绑定的INI文件加载配置
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Ike.Standard.LOG">
+            <summary>
+            日志输出
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.isonsoleEnv">
+            <summary>
+            是否为控制台环境
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.isOutThreadId">
+            <summary>
+            是否输出线程ID
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.fileNameFormat">
+            <summary>
+            文件名格式
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.timestamp">
+            <summary>
+            时间戳格式
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.LOG.LogDirectory">
+            <summary>
+            日志目录
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.LOG.ErrorLogDirectory">
+            <summary>
+            异常日志目录
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.consoleCount">
+            <summary>
+            控制台输出计数
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.consoleMaxRow">
+            <summary>
+            控制台输出最大行数
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.queue">
+            <summary>
+            日志队列
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.logColors">
+            <summary>
+            日志输出到控制台的颜色
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.LOG.LogEventHandler">
+            <summary>
+            用于委托日志输出事件
+            </summary>
+            <param name="log"></param>
+        </member>
+        <member name="E:Ike.Standard.LOG.LogEvent">
+            <summary>
+            日志事件,可用于订阅此事件后同步在自定义方法中输出到UI,输出前提是定义了<see cref="P:Ike.Standard.LOG.LogStruct.WriteToEvent"/> = <see langword="true"/>
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.LOG.LogColors">
+            <summary>
+            定义日志输出颜色
+            </summary>
+            <summary>
+            定义日志输出颜色
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogColors.Type">
+            <summary>
+            日志类型字符串颜色，默认颜色<see langword="#808080"/>(中性灰)
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogColors.Verbose">
+            <summary>
+            <inheritdoc cref="F:Ike.Standard.LOG.LogType.Verbose"/>，默认颜色<see langword="#c0c0c0"/>(浅银灰)
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogColors.Debug">
+            <summary>
+            <inheritdoc cref="F:Ike.Standard.LOG.LogType.Debug"/>，默认颜色<see langword="#e4e4e4"/>(灰白色)
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogColors.Info">
+            <summary>
+            <inheritdoc cref="F:Ike.Standard.LOG.LogType.Info"/>，默认颜色<see langword="#afd7ff"/>(淡天蓝)
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogColors.Warning">
+            <summary>
+            <inheritdoc cref="F:Ike.Standard.LOG.LogType.Warning"/>，默认颜色<see langword="#ffffaf"/>(浅米黄)
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogColors.Error">
+            <summary>
+            <inheritdoc cref="F:Ike.Standard.LOG.LogType.Error"/>，默认颜色<see langword="#ff5f87"/>(粉红色)
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogColors.Fatal">
+            <summary>
+            <inheritdoc cref="F:Ike.Standard.LOG.LogType.Fatal"/>，默认颜色<see langword="#ff0000"/>(纯红色)
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogColors.Success">
+            <summary>
+            <inheritdoc cref="F:Ike.Standard.LOG.LogType.Success"/>，默认颜色<see langword="#87d7af"/>(浅蓝绿色)
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.LOG.LogType">
+            <summary>
+            表示日志的类型，帮助区分不同的日志级别或类别。
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogType.Verbose">
+            <summary>
+            详细信息,记录详细的调试信息或其他较为冗长的输出
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogType.Debug">
+            <summary>
+            一般调试信息
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogType.Info">
+            <summary>
+            信息日志
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogType.Warning">
+            <summary>
+            警告日志
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogType.Error">
+            <summary>
+            错误日志
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogType.Fatal">
+            <summary>
+            致命错误日志
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.LOG.LogType.Success">
+            <summary>
+            成功信息
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.LOG.LogStruct">
+            <summary>
+            日志队列结构
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.LOG.LogStruct.Info">
+            <summary>
+            日志信息
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.LOG.LogStruct.LogType">
+            <summary>
+            日志类型
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.LOG.LogStruct.WriteToConsole">
+            <summary>
+            是否输出到控制台
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.LOG.LogStruct.WriteToFile">
+            <summary>
+            是否输出到文件
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.LOG.LogStruct.WriteToEvent">
+            <summary>
+            是否输出到事件
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.LOG.LogStruct.ThreadID">
+            <summary>
+            线程ID
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.LOG.#ctor(System.String,System.Int32,System.String,System.String,System.Boolean,Ike.Standard.LOG.LogColors)">
+            <summary>
+            构造日志实例,如需订阅输出事件,可通过<see cref="E:Ike.Standard.LOG.LogEvent"/>进行订阅
+            </summary>
+            <param name="logDirectory">日志目录</param>
+            <param name="consoleMaxRow">控制台输出的最大行</param>
+            <param name="fileNameFormat">文件名格式</param>
+            <param name="timestamp">时间戳格式</param>
+            <param name="isOutThreadId">是否输出线程ID</param>
+            <param name="logColors">定义控制台输出的颜色</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.OutLog(Ike.Standard.LOG.LogStruct)">
+            <summary>
+            输出日志
+            </summary>
+            <param name="logStruct"></param>
+        </member>
+        <member name="M:Ike.Standard.LOG.Log(System.String,Ike.Standard.LOG.LogType,System.Boolean,System.Boolean,System.Boolean)">
+            <summary>
+            日志输出
+            </summary>
+            <param name="info">信息</param>
+            <param name="logType">日志类型</param>
+            <param name="writeToConsole">是否输出到控制台</param>
+            <param name="writeToFile">是否输出到文件</param>
+            <param name="writeToEvent">是否输出到UI</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.ToFile(System.String,System.Int32,System.String,System.String)">
+            <summary>
+            写入文件
+            </summary>
+            <param name="info">信息</param>
+            <param name="currentThreadID">当前线程ID</param>
+            <param name="typeStr">日志类型字符串</param>
+            <param name="time">时间戳</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.ToConsole(System.String,Ike.Standard.LOG.LogType,System.Int32,System.String,System.String)">
+            <summary>
+            写入控制台
+            </summary>
+            <param name="info">信息</param>
+            <param name="type">日志类型</param>
+            <param name="currentThreadID">当前线程ID</param>
+            <param name="typeStr">日志类型字符串</param>
+            <param name="time">时间戳</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.ToDebugger(System.String)">
+            <summary>
+            输出信息到调试器中(中文会乱码)
+            </summary>
+            <param name="text">输出的信息</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.Verbose(System.String,System.Boolean,System.Boolean)">
+            <summary>
+            输出<see cref="F:Ike.Standard.LOG.LogType.Verbose"/>类型日志
+            </summary>
+            <param name="info">信息</param>
+            <param name="writeToEvent">是否输出到UI页面</param>
+            <param name="writeToConsole">是否输出到控制台</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.Debug(System.String,System.Boolean,System.Boolean)">
+            <summary>
+            输出<see cref="F:Ike.Standard.LOG.LogType.Debug"/>类型日志
+            </summary>
+            <param name="info">信息</param>
+            <param name="writeToEvent">是否输出到UI页面</param>
+            <param name="writeToConsole">是否输出到控制台</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.Info(System.String,System.Boolean,System.Boolean)">
+            <summary>
+            输出<see cref="F:Ike.Standard.LOG.LogType.Info"/>类型日志
+            </summary>
+            <param name="info">信息</param>
+            <param name="writeToEvent">是否输出到UI页面</param>
+            <param name="writeToConsole">是否输出到控制台</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.Warning(System.String,System.Boolean,System.Boolean)">
+            <summary>
+            输出<see cref="F:Ike.Standard.LOG.LogType.Warning"/>类型日志
+            </summary>
+            <param name="info">信息</param>
+            <param name="writeToEvent">是否输出到UI页面</param>
+            <param name="writeToConsole">是否输出到控制台</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.Success(System.String,System.Boolean,System.Boolean)">
+            <summary>
+            输出<see cref="F:Ike.Standard.LOG.LogType.Success"/>类型日志
+            </summary>
+            <param name="info">信息</param>
+            <param name="writeToEvent">是否输出到UI页面</param>
+            <param name="writeToConsole">是否输出到控制台</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.Error(System.String,System.Boolean,System.Boolean)">
+            <summary>
+            输出<see cref="F:Ike.Standard.LOG.LogType.Error"/>类型日志
+            </summary>
+            <param name="info">信息</param>
+            <param name="writeToEvent">是否输出到UI页面</param>
+            <param name="writeToConsole">是否输出到控制台</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.Fatal(System.String,System.Boolean,System.Boolean)">
+            <summary>
+            输出<see cref="F:Ike.Standard.LOG.LogType.Fatal"/>类型日志
+            </summary>
+            <param name="info">信息</param>
+            <param name="writeToEvent">是否输出到UI页面</param>
+            <param name="writeToConsole">是否输出到控制台</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.Exception(System.Exception)">
+            <summary>
+            输出<see cref="T:System.Exception"/>异常信息
+            </summary>
+            <param name="exception">捕获异常</param>
+        </member>
+        <member name="M:Ike.Standard.LOG.RecordException(System.Exception)">
+            <summary>
+            记录程序异常信息
+            </summary>
+            <param name="exception">捕获的异常</param>
+        </member>
+        <member name="T:Ike.Standard.Network">
+            <summary>
+            网络操作类
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Network.PingIp(System.String)">
+            <summary>
+            检测是否连通指定IP
+            </summary>
+            <param name="ip">IP地址如<see langword="127.0.0.1"/> 格式</param>
+            <returns>是否成功</returns>
+        </member>
+        <member name="M:Ike.Standard.Network.IsPortOpen(System.String,System.Int32)">
+            <summary>
+            检测指定端口号是否打开
+            </summary>
+            <param name="ip">IP</param>
+            <param name="port">端口号</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Network.IsPrivateIPAddress(System.String)">
+            <summary>
+            判断IPV4格式IP是否为私有地址
+            </summary>
+            <param name="ipAddress">IP</param>
+            <returns></returns>
+        </member>
+        <member name="T:Ike.Standard.Progress">
+            <summary>
+            进程相关
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Progress.OpenProcess(System.String,System.String)">
+            <summary>
+            打开可执行程序,不等待程序结束,无法获取程序返回值
+            </summary>
+            <param name="processPath">可执行程序路径</param>
+            <param name="argument">传递参数,没有则为""或<see cref="F:System.String.Empty"/> </param>
+            <exception cref="T:System.IO.FileNotFoundException"></exception>
+        </member>
+        <member name="T:Ike.Standard.Progress.RunCmdType">
+            <summary>
+            CMD命令执行类型
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Progress.RunCmdType.IndependentOperation">
+            <summary>
+            启用新窗口独立运行这个命令,返回<see cref="F:System.String.Empty"/>
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Progress.RunCmdType.ShowWindow">
+            <summary>
+            启用新窗口独立运行这个命令,显示这个窗口,按任意键关闭它,返回<see cref="F:System.String.Empty"/>
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Progress.RunCmdType.GetOutputText">
+            <summary>
+            获取输出文本
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Progress.RunCmdType.Association">
+            <summary>
+            结果直接输出到调用程序控制台中,返回<see cref="F:System.String.Empty"/>
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Progress.RunCmdType.BackgroundExecution">
+            <summary>
+            后台执行,不输出结果,不显示窗体,返回<see cref="F:System.String.Empty"/>
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Progress.RunCmd(System.String,Ike.Standard.Progress.RunCmdType,System.Boolean,System.String)">
+            <summary>
+            运行CMD命令
+            </summary>
+            <param name="command">命令</param>
+            <param name="cmdType">执行类型</param>
+            <param name="waitForExit">是否等待进程结束,默认值是<see langword="false"/></param>
+            <param name="workingDirectory">设置工作目录,默认是文件所在的目录</param>
+            <returns>运行指令后输出的内容</returns>
+            <exception cref="T:System.ArgumentNullException"></exception>
+        </member>
+        <member name="M:Ike.Standard.Progress.RunBat(System.String,System.String,System.Action{System.String})">
+            <summary>
+            运行bat文件,将标准输出流输出到 <paramref name="outputHandler"/>委托对象
+            </summary>
+            <param name="batFilePath">bat文件路径</param>
+            <param name="workingDirectory">工作目录</param>
+            <param name="outputHandler">输出到委托对象</param>
+            <returns></returns>
+            <exception cref="T:System.ArgumentNullException"></exception>
+            <exception cref="T:System.IO.FileNotFoundException"></exception>
+        </member>
+        <member name="T:Ike.Standard.Reflection">
+            <summary>
+            反射类
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.Reflection.MethodDetails">
+            <summary>
+            表示方法的详细信息，包含方法名称、静态标识、返回类型和参数列表
+            </summary>
+            <remarks>
+            此类用于反射获取的方法元数据封装，便于分析和调用方法
+            </remarks>
+        </member>
+        <member name="P:Ike.Standard.Reflection.MethodDetails.Name">
+            <summary>
+            获取或设置方法的名称
+            </summary>
+            <value>方法的字符串名称，大小写敏感</value>
+        </member>
+        <member name="P:Ike.Standard.Reflection.MethodDetails.IsStatic">
+            <summary>
+            获取或设置指示方法是否为静态的值
+            </summary>
+            <value>如果方法是静态的则为 <c>true</c>；否则为 <c>false</c></value>
+        </member>
+        <member name="P:Ike.Standard.Reflection.MethodDetails.ReturnType">
+            <summary>
+            获取或设置方法的返回类型
+            </summary>
+            <value>表示返回类型的 <see cref="T:System.Type"/> 对象</value>
+        </member>
+        <member name="P:Ike.Standard.Reflection.MethodDetails.Parameters">
+            <summary>
+            获取或设置方法的参数列表
+            </summary>
+            <value>包含所有参数信息的 <see cref="T:Ike.Standard.Reflection.ParameterInfo"/> 集合</value>
+        </member>
+        <member name="T:Ike.Standard.Reflection.TypeDetails">
+            <summary>
+            表示类型的详细信息，包含类型全名、类型分类标识和方法集合
+            </summary>
+            <remarks>
+            此类封装了反射获取的类型元数据，提供对类型结构的完整描述
+            <para>示例用法参见 <see cref="M:Ike.Standard.Reflection.ReflectionUtility.GetTypeDetails(System.Type,System.Reflection.BindingFlags)"/> 方法</para>
+            </remarks>
+        </member>
+        <member name="P:Ike.Standard.Reflection.TypeDetails.FullName">
+            <summary>
+            获取或设置类型的完全限定名
+            </summary>
+            <value>包含命名空间的类型全名</value>
+        </member>
+        <member name="P:Ike.Standard.Reflection.TypeDetails.IsAbstract">
+            <summary>
+            获取或设置指示类型是否为抽象的值
+            </summary>
+            <value>如果类型是抽象的则为 <c>true</c>；否则为 <c>false</c></value>
+        </member>
+        <member name="P:Ike.Standard.Reflection.TypeDetails.IsClass">
+            <summary>
+            获取或设置指示类型是否为类的值
+            </summary>
+            <value>如果类型是类则为 <c>true</c>；否则为 <c>false</c></value>
+        </member>
+        <member name="P:Ike.Standard.Reflection.TypeDetails.IsInterface">
+            <summary>
+            获取或设置指示类型是否为接口的值
+            </summary>
+            <value>如果类型是接口则为 <c>true</c>；否则为 <c>false</c></value>
+        </member>
+        <member name="P:Ike.Standard.Reflection.TypeDetails.IsPublic">
+            <summary>
+            获取或设置指示类型是否为公共的值
+            </summary>
+            <value>如果类型是公共可见的则为 <c>true</c>；否则为 <c>false</c></value>
+        </member>
+        <member name="P:Ike.Standard.Reflection.TypeDetails.Methods">
+            <summary>
+            获取或设置类型中定义的方法集合
+            </summary>
+            <value>包含所有方法信息的 <see cref="T:Ike.Standard.Reflection.MethodDetails"/> 集合</value>
+            <example>
+            以下示例展示如何访问类型的方法列表：
+            <code>
+            var typeDetails = reflectionHelper.GetTypeDetails(typeof(MyClass));
+            foreach (var method in typeDetails.Methods)
+            {
+                Console.WriteLine(method.Name);
+            }
+            </code>
+            </example>
+        </member>
+        <member name="T:Ike.Standard.Reflection.ParameterInfo">
+            <summary>
+            表示方法的参数信息，包含参数名、类型、可选性标识和默认值
+            </summary>
+            <remarks>
+            此类用于描述方法的单个参数特性，通常作为 <see cref="P:Ike.Standard.Reflection.MethodDetails.Parameters"/> 集合的元素
+            </remarks>
+        </member>
+        <member name="P:Ike.Standard.Reflection.ParameterInfo.Name">
+            <summary>
+            获取或设置参数的名称
+            </summary>
+            <value>参数的字符串名称</value>
+        </member>
+        <member name="P:Ike.Standard.Reflection.ParameterInfo.Type">
+            <summary>
+            获取或设置参数的类型
+            </summary>
+            <value>表示参数类型的 <see cref="T:System.Type"/> 对象</value>
+        </member>
+        <member name="P:Ike.Standard.Reflection.ParameterInfo.IsOptional">
+            <summary>
+            获取或设置指示参数是否为可选的值
+            </summary>
+            <value>如果参数是可选的则为 <c>true</c>；否则为 <c>false</c></value>
+        </member>
+        <member name="P:Ike.Standard.Reflection.ParameterInfo.DefaultValue">
+            <summary>
+            获取或设置参数的默认值
+            </summary>
+            <value>参数的默认值对象，如果无默认值则为 <c>null</c></value>
+            <remarks>
+            对于非可选参数，此属性通常为 <c>null</c>
+            </remarks>
+        </member>
+        <member name="T:Ike.Standard.Reflection.PropertyDetails">
+            <summary>
+            属性元数据
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Reflection.PropertyDetails.Name">
+            <summary>
+            属性名称
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Reflection.PropertyDetails.PropertyType">
+            <summary>
+            属性类型
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Reflection.PropertyDetails.CanRead">
+            <summary>
+            是否可读
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Reflection.PropertyDetails.CanWrite">
+            <summary>
+            是否可写
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.Reflection.EventDetails">
+            <summary>
+            事件详细信息
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Reflection.EventDetails.Name">
+            <summary>
+            事件名称
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Reflection.EventDetails.HandlerType">
+            <summary>
+            事件处理程序类型
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Reflection.EventDetails.IsStatic">
+            <summary>
+            是否为静态事件
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Reflection.EventDetails.AddMethod">
+            <summary>
+            事件的添加方法
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Reflection.EventDetails.RemoveMethod">
+            <summary>
+            事件的移除方法
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.Reflection.ReflectionUtility">
+            <summary>
+            反射工具类，提供程序集、类型和方法的动态操作功能
+            
+            注意事项:<br/><br/>
+            <see langword="typeName"></see> 表示完整的名称,包括命名空间以及类名,子类需要以<see langword="+"/>连接,如:namespace.class+class 
+            
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Reflection.ReflectionUtility.assembly">
+            <summary>
+            当前程序集实例对象
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Reflection.ReflectionUtility.AssemblyObject">
+            <summary>
+            获取或设置当前实例中程序集对象
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Reflection.ReflectionUtility.AllTypeBindingFlags">
+            <summary>
+            表示所有类型标志
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Reflection.ReflectionUtility._typeCache">
+            <summary>
+            类型缓存字典
+            </summary>
+            <remarks>
+            键：类型的完全限定名（包含命名空间）
+            值：对应的 <see cref="T:System.Type"/> 实例
+            <para>用于提高频繁获取类型时的性能</para>
+            </remarks>
+        </member>
+        <member name="F:Ike.Standard.Reflection.ReflectionUtility._methodCache">
+            <summary>
+            方法缓存字典
+            </summary>
+            <remarks>
+            键：由类型全名、方法名和静态标识组成的复合键（格式："TypeName.MethodName_IsStatic"）
+            值：对应的 <see cref="T:System.Reflection.MethodInfo"/> 实例
+            <para>缓存方法元数据以避免重复反射</para>
+            </remarks>
+        </member>
+        <member name="F:Ike.Standard.Reflection.ReflectionUtility._instanceCache">
+            <summary>
+            实例缓存字典
+            </summary>
+            <remarks>
+            键：类型的完全限定名（包含命名空间）
+            值：已创建的类型实例
+            <para>用于实现单例模式或重复使用已创建的实例</para>
+            </remarks>
+        </member>
+        <member name="T:Ike.Standard.Reflection.ReflectionUtility.EventDetailsComparer">
+            <summary>
+            提供 <see cref="T:Ike.Standard.Reflection.EventDetails"/> 的自定义相等比较实现
+            </summary>
+            <remarks>
+            用于在集合操作中比较两个事件是否相同。
+            比较依据：
+            <list type="bullet">
+            <item><description>事件名称（<see cref="P:Ike.Standard.Reflection.EventDetails.Name"/>）</description></item>
+            <item><description>事件处理程序类型（<see cref="P:Ike.Standard.Reflection.EventDetails.HandlerType"/>）</description></item>
+            </list>
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.EventDetailsComparer.Equals(Ike.Standard.Reflection.EventDetails,Ike.Standard.Reflection.EventDetails)">
+            <summary>
+            确定两个 <see cref="T:Ike.Standard.Reflection.EventDetails"/> 实例是否相等
+            </summary>
+            <param name="x">要比较的第一个对象</param>
+            <param name="y">要比较的第二个对象</param>
+            <returns>
+            如果指定的对象相等，则为 <see langword="true"/>；
+            否则为 <see langword="false"/>
+            </returns>
+            <remarks>
+            满足以下条件时认为两个事件相等：
+            <list type="number">
+            <item><description>事件名称相同（区分大小写）</description></item>
+            <item><description>事件处理程序类型相同</description></item>
+            </list>
+            注意：此方法已处理 <see langword="null"/> 值情况。
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.EventDetailsComparer.GetHashCode(Ike.Standard.Reflection.EventDetails)">
+            <summary>
+            返回指定对象的哈希代码
+            </summary>
+            <param name="obj">要获取哈希代码的对象</param>
+            <returns>对象的哈希代码</returns>
+            <exception cref="T:System.ArgumentNullException">
+            当 <paramref name="obj"/> 为 <see langword="null"/> 时抛出
+            </exception>
+            <remarks>
+            哈希码计算规则：
+            <code>
+            obj.Name.GetHashCode() ^ (obj.HandlerType?.GetHashCode() ?? 0)
+            </code>
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.LoadAssembly(System.String)">
+            <summary>
+            加载程序集,会占用文件句柄
+            </summary>
+            <param name="assemblyPath">程序集路径</param>
+            <exception cref="T:System.IO.FileNotFoundException">找不到程序集</exception>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.LoadAssemblyFromMemory(System.String)">
+            <summary>
+            加载程序集,不占用文件句柄
+            </summary>
+            <param name="assemblyPath">程序集路径</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.InvokeStaticMethod(System.String,System.String,System.Reflection.BindingFlags,System.Object[])">
+            <summary>
+            执行静态方法
+            </summary>
+            <param name="typeName">完整类型名称</param>
+            <param name="bindingFlags">反射成员的方法类型</param>
+            <param name="methodName">方法名</param>
+            <param name="parameters">参数数组</param>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.InvokeInstanceMethod(System.String,System.String,System.Object[],System.Reflection.BindingFlags,System.Object[])">
+            <summary>
+            创建实例并执行实例方法
+            </summary>
+            <param name="typeName">完整类型名称</param>
+            <param name="methodName">方法名</param>
+            <param name="bindingFlags">方法类型</param>
+            <param name="constructorArgs">构造函数参数</param>
+            <param name="methodParameters">方法参数</param>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.CreateInstance(System.String,System.Object[])">
+            <summary>
+            创建类型的实例
+            </summary>
+            <param name="typeName">完整类型名称</param>
+            <param name="args">构造函数参数</param>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.CreateGenericInstance(System.Type,System.Type[],System.Object[])">
+            <summary>
+            创建泛型类型实例
+            </summary>
+            <param name="genericTypeDef">泛型类型定义（如List&lt;&gt;）</param>
+            <param name="typeArgs">类型参数数组</param>
+            <param name="constructorArgs">构造函数参数</param>
+            <returns>构造的泛型实例</returns>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.CreateDelegate(System.Reflection.EventInfo,System.Action{System.Object})">
+            <summary>
+            创建委托
+            </summary>
+            <param name="eventInfo">事件类型</param>
+            <param name="handler">处理方法</param>
+            <returns>委托对象</returns>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.ConvertEnumValue(System.String,System.String)">
+            <summary>
+            转换指定枚举值
+            </summary>
+            <param name="typeName">完整类型名称</param>
+            <param name="enumValue">需要转换的枚举值,和枚举结构属性名相同</param>
+            <returns>转换后的枚举值</returns>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetProperty(System.Object,System.String)">
+            <summary>
+            获取指定实例属性值
+            </summary>
+            <param name="instance">实例对象</param>
+            <param name="propertyName">属性名称</param>
+            <returns>获取的属性值</returns>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetAllPublicTypes">
+            <summary>
+            获取程序集中所有公开类型
+            </summary>
+            <returns>一个数组，用于表示此程序集内定义的、在程序集外部可见的类型</returns>
+            <exception cref="T:System.InvalidOperationException"></exception>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetMethodsInType(System.String,System.Reflection.BindingFlags)">
+            <summary>
+            获取指定类型中定义的所有方法
+            </summary>
+            <param name="typeName">要查找的类型的完全限定名（包括命名空间）</param>
+            <param name="bindingFlags">表示要获取方法标志
+            此方法将返回类型中定义的所有方法，如：
+            <list type="bullet">
+            <item><description>继承方法</description></item>
+            <item><description>私有方法（<see langword="private"/>）</description></item>
+            <item><description>受保护方法（<see langword="protected"/>）</description></item>
+            <item><description>内部方法（<see langword="internal"/>）</description></item>
+            <item><description>公共方法（<see langword="public"/>）</description></item>
+            <item><description>实例方法（instance）</description></item>
+            <item><description>静态方法（<see langword="static"/>）</description></item>
+            </list>
+            </param>
+            <returns>包含所有方法信息的 <see cref="T:System.Reflection.MethodInfo"/> 集合</returns>
+            <exception cref="T:System.ArgumentNullException">当 typeName 为 null 或空字符串时抛出</exception>
+            <exception cref="T:System.TypeLoadException">当找不到指定类型时抛出</exception>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetMethods(System.String,System.String,System.Object[],System.Reflection.BindingFlags)">
+            <summary>
+            获取方法信息
+            </summary>
+            <param name="typeName">完整类型名称</param>
+            <param name="methodName">方法名</param>
+            <param name="parameters">方法参数</param>
+            <param name="bindingFlags">方法类型</param>
+            <returns>方法信息对象</returns>
+            <exception cref="T:System.MissingMethodException"></exception>
+            <exception cref="T:System.Reflection.AmbiguousMatchException"></exception>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetMethodFromInstance(System.Object,System.String,System.Object[],System.Reflection.BindingFlags)">
+            <summary>
+            从实例获取方法
+            </summary>
+            <param name="instance">实例对象</param>
+            <param name="methodName">方法名称</param>
+            <param name="bindingFlags">方法类型</param>
+            <param name="parameters">方法参数</param>
+            <returns>方法实例</returns>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetTypeFromAssembly(System.String)">
+            <summary>
+            从当前程序集获取类型
+            </summary>
+            <param name="typeName">完整类型名称</param>
+            <returns></returns>
+            <exception cref="T:System.InvalidOperationException"></exception>
+            <exception cref="T:System.TypeLoadException"></exception>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetMethodDetails(System.Reflection.MethodInfo)">
+            <summary>
+            获取方法的详细信息
+            </summary>
+            <param name="method">方法属性</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetTypeDetails(System.Type,System.Reflection.BindingFlags)">
+            <summary>
+            获取类型的详细信息
+            </summary>
+            <param name="type">类型</param>
+            <param name="bindingFlags">方法类型</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetPropertyDetails(System.Type,System.Reflection.BindingFlags)">
+            <summary>
+            获取类型属性详细信息
+            </summary>
+            <param name="type">要反射的目标类型</param>
+            <param name="bindingFlags">绑定约束标志</param>
+            <returns>属性详细信息集合</returns>
+            <remarks>
+            此方法将返回类型中定义的所有属性，包括：
+            <list type="bullet">
+            <item><description>公共/非公共属性</description></item>
+            <item><description>实例/静态属性</description></item>
+            <item><description>索引器属性</description></item>
+            </list>
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetInstanceEvent(System.Object,System.String)">
+            <summary>
+            获取实例中指定事件
+            </summary>
+            <param name="instance">实例</param>
+            <param name="eventName">事件名称</param>
+            <returns><inheritdoc cref="T:System.Reflection.EventInfo"/></returns>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetEventsInType(System.String,System.Reflection.BindingFlags)">
+            <summary>
+            获取类型中定义的事件(仅当前类型直接定义的事件)
+            </summary>
+            <param name="typeName">完全限定类型名（包括命名空间）</param>
+            <param name="bindingFlags">绑定约束标志</param>
+            <returns>事件详细信息集合</returns>
+            <exception cref="T:System.ArgumentNullException">当typeName为null或空时抛出</exception>
+            <exception cref="T:System.TypeLoadException">当找不到指定类型时抛出</exception>
+            <remarks>
+            示例用法：
+            注意：
+            1. 子类事件需要通过"+“符号指定，如"MyNamespace.Parent<see langword="+"/> Child"
+            2. 默认包含公共和非公共事件
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetAllEventsInTypeHierarchy(System.String,System.Reflection.BindingFlags)">
+            <summary>
+            获取类型及其所有基类中定义的事件（包括继承的事件并且自动去重）
+            </summary>
+            <param name="typeName">完全限定类型名</param>
+            <param name="bindingFlags">绑定约束标志</param>
+            <returns>包含继承事件在内的完整集合</returns>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.GetCustomAttributes(System.String)">
+            <summary>
+            获取当前实例中指定类的所有特性
+            </summary>
+            <param name="typeName">完全限定类型名</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.EventOperation(System.Object,System.Reflection.EventInfo,System.Delegate,System.Boolean)">
+            <summary>
+            订阅/取消订阅事件
+            </summary>
+            <param name="instance">事件源对象,实例对象</param>
+            <param name="eventInfo">事件类型,可通过<see cref="M:Ike.Standard.Reflection.ReflectionUtility.GetInstanceEvent(System.Object,System.String)"/>方法获取</param>
+            <param name="delegateAction">委托事件处理方法,可通过<see cref="M:Ike.Standard.Reflection.ReflectionUtility.CreateDelegate(System.Reflection.EventInfo,System.Action{System.Object})"/>方法创建</param>
+            <param name="isSubscribe">true为订阅，false为取消订阅</param>
+            <exception cref="T:System.ArgumentException">当事件不存在时抛出</exception>
+        </member>
+        <member name="M:Ike.Standard.Reflection.ReflectionUtility.Dispose">
+            <summary>
+            销毁对象
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.Structure">
+            <summary>
+            通用数据结构体
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.Structure.RGB">
+            <summary>
+            RGB结构
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.RGB.R">
+             <summary>
+            Red
+             </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.RGB.G">
+            <summary>
+            Green
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.RGB.B">
+            <summary>
+            Blue
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Structure.RGB.#ctor(System.Byte,System.Byte,System.Byte)">
+            <summary>
+            构造数据
+            </summary>
+            <param name="r">Red</param>
+            <param name="g">Green</param>
+            <param name="b">Blue</param>
+        </member>
+        <member name="M:Ike.Standard.Structure.RGB.ToHex">
+            <summary>
+            转十六进制格式
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Ike.Standard.Structure.RECT">
+            <summary>
+            矩形坐标结构
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.RECT.Left">
+            <summary>
+            左坐标
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.RECT.Top">
+            <summary>
+            上坐标
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.RECT.Right">
+            <summary>
+            右坐标
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.RECT.Bottom">
+            <summary>
+            下坐标
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.Structure.SystemTime">
+            <summary>
+            表示一个日期和时间结构，包含年、月、日、星期、小时、分钟、秒和毫秒的独立字段
+            </summary>
+            <remarks>
+            该结构体通常用于与需要 `SYSTEMTIME` 结构的本地代码（如 Win32 API 调用）进行互操作
+            </remarks>
+        </member>
+        <member name="F:Ike.Standard.Structure.SystemTime.Year">
+            <summary>
+            年份,例如：2024
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.SystemTime.Month">
+            <summary>
+            月份,1 表示一月，2 表示二月，以此类推
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.SystemTime.DayOfWeek">
+            <summary>
+            星期几,0 表示星期日，1 表示星期一，依此类推
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.SystemTime.Day">
+            <summary>
+            月中的某一天,根据具体月份的天数，取值范围为 1 到 31
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.SystemTime.Hour">
+            <summary>
+            小时,取值范围为 0 到 23
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.SystemTime.Minute">
+            <summary>
+            分钟,取值范围为 0 到 59
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.SystemTime.Second">
+            <summary>
+            秒,取值范围为 0 到 59
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Structure.SystemTime.Miliseconds">
+            <summary>
+            毫秒,取值范围为 0 到 999
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.Text">
+            <summary>
+            文本相关
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Text.MatchPattern(System.String,System.String)">
+            <summary>
+            使用通配符匹配字符串['*','?']
+            </summary>
+            <param name="input">输入字符串</param>
+            <param name="pattern">带通配符的匹配内容</param>
+            <returns>字符串是否匹配</returns>
+        </member>
+        <member name="M:Ike.Standard.Text.MatchPattern(System.Collections.Generic.IEnumerable{System.String},System.String)">
+            <summary>
+            使用通配符匹配字符串数组,通配符['*','?']
+            </summary>
+            <param name="inputs">待匹配的字符串集合</param>
+            <param name="pattern">带通配符的匹配内容</param>
+            <returns>成功匹配到的字符串集合</returns>
+        </member>
+        <member name="M:Ike.Standard.Text.GetAllCombinations(System.String,System.String,System.Boolean)">
+            <summary>
+            生成两个字符串的所有字符组合（全排列）
+            </summary>
+            <param name="str1">第一个字符串</param>
+            <param name="str2">第二个字符串</param>
+            <param name="distinct">是否去重，如果为 <see langword="true"></see> ，则返回去重后的组合</param>
+            <returns>返回包含所有字符排列的字符串数组</returns>
+        </member>
+        <member name="M:Ike.Standard.Text.GetAllCombinations(System.String,System.Boolean)">
+            <summary>
+            生成字符串的所有字符组合（全排列）
+            </summary>
+            <param name="str">字符串</param>
+            <param name="distinct">是否去重，如果为 <see langword="true"></see>，则返回去重后的组合</param>
+            <returns>返回包含所有字符排列的字符串数组</returns>
+        </member>
+        <member name="M:Ike.Standard.Text.ExtractString(System.String,System.String,System.String)">
+            <summary>
+            提取指定文本中两组字符串中间的文本
+            </summary>
+            <param name="source">提取的字符串源</param>
+            <param name="start">开始位置字符串</param>
+            <param name="end">结束位置字符串</param>
+            <returns>正常返回提取结果,如果不包含<paramref name="start"/>或者<paramref name="end"/>时返回<see cref="F:System.String.Empty"></see></returns>
+            <remarks>
+            [<see langword="2025年4月14日18:23:57" />]
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.Text.ExtractAllStrings(System.String,System.String,System.String)">
+            <summary>
+            提取指定文本中两个字符串中间的所有内容
+            </summary>
+            <param name="source">提取的字符串源</param>
+            <param name="start">开始位置字符串</param>
+            <param name="end">结束位置字符串</param>
+            <returns>匹配到的字符串集合</returns>
+        </member>
+        <member name="M:Ike.Standard.Text.CopyString(System.String,System.Int32)">
+            <summary>
+            复制字符串指定次数
+            </summary>
+            <param name="text">复制的字符串</param>
+            <param name="copyCount">复制次数</param>
+            <returns>复制后拼接的的内容</returns>
+        </member>
+        <member name="M:Ike.Standard.Text.ContainsChinese(System.String,System.Boolean)">
+            <summary>
+            判断文本是否包含中文字符
+            </summary>
+            <param name="input">输入字符</param>
+            <param name="chinesePunctuation">是否检查包含中文状态的标点符号</param>
+            <returns></returns>
+        </member>
+        <member name="T:Ike.Standard.Validator">
+            <summary>
+            数据校验
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Validator.IsValidPLCAddress(System.String,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            校验PLC寄存器地址是否合法。该方法支持的寄存器类型包括：X、Y、M、D, 可通过可选参数设定各寄存器的合法范围
+            </summary>
+            <param name="address">寄存器地址，必须以 'X', 'Y', 'M', 或 'D' 开头，后跟数字，例如 'X100' 或 'D500'。</param>
+            <param name="x">X寄存器的最大值（默认255）。X寄存器范围为0到x。</param>
+            <param name="y">Y寄存器的最大值（默认255）。Y寄存器范围为0到y。</param>
+            <param name="m">M寄存器的最大值（默认500）。M寄存器范围为0到m。</param>
+            <param name="d">D寄存器的最大值（默认100）。D寄存器范围为0到d。</param>
+            <returns>如果地址合法，返回<see langword="true"/>；否则返回<see langword="false"/>。</returns>
+        </member>
+        <member name="T:Ike.Standard.ViewModelBase">
+            <summary>
+            WPF MVVM 模式,实现<see cref="T:System.ComponentModel.INotifyPropertyChanged"/>, <see cref="T:System.Windows.Input.ICommand"/>接口的基类
+            </summary>
+        </member>
+        <member name="E:Ike.Standard.ViewModelBase.PropertyChanged">
+            <summary>
+            实现INotifyPropertyChanged接口,用于通知属性更新事件
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.ViewModelBase.OnPropertyChanged(System.String)">
+            <summary>
+            通知属性更新
+            </summary>
+            <param name="propertyName">属性名称</param>
+        </member>
+        <member name="M:Ike.Standard.ViewModelBase.SetProperty``1(``0@,``0,System.String)">
+            <summary>
+            设置属性值并通知更改
+            </summary>
+            <typeparam name="T">属性类型</typeparam>
+            <param name="field">字段引用</param>
+            <param name="value">新值</param>
+            <param name="propertyName">属性名称</param>
+            <returns>如果值已更改则返回true，否则返回false</returns>
+        </member>
+        <member name="M:Ike.Standard.ViewModelBase.NotifyPropertyChanged(System.String)">
+            <summary>
+            手动调用此方法以触发属性更改通知
+            </summary>
+            <param name="propertyName">属性名称</param>
+        </member>
+        <member name="T:Ike.Standard.ViewModelBase.RelayCommand">
+            <summary>
+            命令系统
+            MVVM模式中，RelayCommand允许将命令的处理逻辑从视图模型中分离出来，使得视图模型不需要知道命令的具体执行逻辑，从而实现了视图模型和命令处理逻辑的解耦
+            </summary>
+        </member>
+        <member name="E:Ike.Standard.ViewModelBase.RelayCommand.CanExecuteChanged">
+            <summary>
+            当<see cref="M:Ike.Standard.ViewModelBase.RelayCommand.CanExecute(System.Object)"/> 的返回值可能发生更改时，应引发此事件。WPF 或其他框架会自动订阅此事件，以在命令的可执行状态发生变化时更新 UI 元素的启用状态
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.ViewModelBase.RelayCommand.#ctor(System.Action{System.Object},System.Predicate{System.Object})">
+            <summary>
+            构造函数，初始化 <see cref="T:Ike.Standard.ViewModelBase.RelayCommand"/> 类的新实例
+            </summary>
+            <param name="excute">命令的执行逻辑, 该委托定义了命令被调用时需要执行的操作</param>
+            <param name="canExecute">判断命令是否可以执行的逻辑, 该委托定义了命令是否可以在当前状态下执行。如果为 <see langword="null"/>，则默认认为命令始终可以执行。</param>
+        </member>
+        <member name="M:Ike.Standard.ViewModelBase.RelayCommand.CanExecute(System.Object)">
+            <summary>
+            <see cref="M:System.Windows.Input.ICommand.CanExecute(System.Object)"/> 方法通常用于确定命令是否可以执行
+            当命令绑定到UI元素（如Button）时，WPF 会自动调用 CanExecute 方法来确定该UI元素（如按钮）是否应该被启用（IsEnabled 属性为 true）或禁用（IsEnabled 属性为 false）
+            </summary>
+            <param name="parameter">此参数通常由 UI 元素传递，用于在执行命令时提供额外的上下文信息</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.ViewModelBase.RelayCommand.Execute(System.Object)">
+            <summary>
+            当调用此命令时，应执行的操作
+            </summary>
+            <param name="parameter">此参数通常由 UI 元素传递，用于在执行命令时提供额外的上下文信息</param>
+        </member>
+        <member name="M:Ike.Standard.ViewModelBase.RelayCommand.RaiseCanExecuteChanged">
+            <summary>
+            手动触发<see cref="E:Ike.Standard.ViewModelBase.RelayCommand.CanExecuteChanged"/> 事件
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.WinAPI">
+            <summary>
+            Windows API方法,非托管动态链接库方法调用
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.WinAPI.ExecutionState">
+            <summary>
+            <see cref="T:Ike.Standard.WinAPI.ExecutionState"/> 枚举标志,表示 <see cref="M:Ike.Standard.WinAPI.SetThreadExecutionState(Ike.Standard.WinAPI.ExecutionState)"/> 方法的参数,用于指定执行状态
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.ExecutionState.SystemRequired">
+            <summary>
+            通过复位系统空闲定时器,强制系统进入工作状态
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.ExecutionState.DisplayRequired">
+            <summary>
+            通过重置显示空闲计时器来强制打开显示
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.ExecutionState.UserPresent">
+            <summary>
+            该值不支持,如果<see cref="F:Ike.Standard.WinAPI.ExecutionState.UserPresent"/> 与其他esFlags值相结合,则调用将失败,没有指定的状态设置
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.ExecutionState.AwaymodeRequired">
+            <summary>
+            启用离开模式,此值必须指定<see cref="F:Ike.Standard.WinAPI.ExecutionState.Continuous"/>
+            <para />
+            离开模式应该只用于媒体记录和媒体分发应用程序,这些应用程序必须在桌面计算机上执行关键的后台处理,而计算机似乎处于睡眠状态
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.ExecutionState.Continuous">
+             <summary>
+            通知系统正在设置的状态应该保持有效,直到下一次调用使用<see cref="F:Ike.Standard.WinAPI.ExecutionState.Continuous"/>并且其他状态标志之一被清除
+             </summary>
+        </member>
+        <member name="T:Ike.Standard.WinAPI.SECURITY_ATTRIBUTES">
+            <summary>
+            Windows API 中的一个结构体，用于指定对象的安全描述符和继承属性。它在创建可共享或可继承的 Windows 对象（如文件、进程、线程、互斥体等）时使用
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SECURITY_ATTRIBUTES.nLength">
+            <summary>
+            结构体大小（字节数）
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SECURITY_ATTRIBUTES.lpSecurityDescriptor">
+            <summary>
+            安全描述符指针
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SECURITY_ATTRIBUTES.bInheritHandle">
+            <summary>
+            是否可被继承
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.WinAPI.SYSTEM_INFO">
+            <summary>
+            系统信息结构体
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SYSTEM_INFO.wProcessorArchitecture">
+            <summary>处理器架构</summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SYSTEM_INFO.wReserved">
+            <summary>保留字段</summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SYSTEM_INFO.dwPageSize">
+            <summary>页面大小</summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SYSTEM_INFO.lpMinimumApplicationAddress">
+            <summary>最小应用程序地址</summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SYSTEM_INFO.lpMaximumApplicationAddress">
+            <summary>最大应用程序地址</summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SYSTEM_INFO.dwActiveProcessorMask">
+            <summary>处理器掩码</summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SYSTEM_INFO.dwNumberOfProcessors">
+            <summary>处理器数量</summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SYSTEM_INFO.dwProcessorType">
+            <summary>处理器类型（已弃用）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SYSTEM_INFO.dwAllocationGranularity">
+            <summary>分配粒度</summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SYSTEM_INFO.wProcessorLevel">
+            <summary>处理器级别</summary>
+        </member>
+        <member name="F:Ike.Standard.WinAPI.SYSTEM_INFO.wProcessorRevision">
+            <summary>处理器版本</summary>
+        </member>
+        <member name="T:Ike.Standard.WinAPI.EnumWindowsProc">
+            <summary>
+            定义用于<see cref="M:Ike.Standard.WinAPI.EnumWindows(Ike.Standard.WinAPI.EnumWindowsProc,System.IntPtr)"/>回调的委托类型
+            </summary>
+            <param name="hWnd">当前枚举到的窗口句柄</param>
+            <param name="lParam">应用程序定义的值，来自EnumWindows调用</param>
+            <returns>
+            返回<see langword="true"/> 继续枚举，返回<see langword="false"/> 停止枚举
+            </returns>
+            <remarks>
+            该委托用于处理<see cref="M:Ike.Standard.WinAPI.EnumWindows(Ike.Standard.WinAPI.EnumWindowsProc,System.IntPtr)"/>函数的回调
+            每个被枚举的窗口都会调用一次该委托
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetPrivateProfileString(System.Byte[],System.Byte[],System.Byte[],System.Byte[],System.Int32,System.String)">
+            <summary>
+            从 INI 文件中检索指定的键的值
+            </summary>
+            <param name="section">要检索的键所在的节名称</param>
+            <param name="key">要检索的项的名称</param>
+            <param name="def">如果在文件中找不到指定的键，则返回的默认值</param>
+            <param name="retVal">用于保存返回的字符串值的缓冲区</param>
+            <param name="size">缓冲区大小,用于保存返回的字符串</param>
+            <param name="filePath">INI 文件的完整路径</param>
+            <remarks>
+              <list type="bullet">
+                <item>如果找不到指定的键,则返回默认值<paramref name="def"/></item>
+                <item>如果找到指定的键,但其值为空字符串,则返回空字符串</item>
+                <item>如果 INI 文件或指定的节和键不存在,或者发生其他错误,函数将返回空字符串</item>
+              </list>
+            </remarks>
+            <returns>从 INI 文件中检索到的字符串的字节长度</returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.WritePrivateProfileString(System.Byte[],System.Byte[],System.Byte[],System.String)">
+            <summary>
+            向 INI 文件中写入指定的键和值,如果文件不存在,会创建文件;如果键已经存在,会更新键的值
+            </summary>
+            <param name="section">要写入的键所在的节名称</param>
+            <param name="key">要写入的项的名称</param>
+            <param name="val">要写入的项的新字符串</param>
+            <param name="filePath">INI 文件的完整路径</param>
+            <remarks>
+            <list type="bullet">
+            <item>如果指定的 INI 文件不存在,此函数会创建文件</item>
+            <item>如果指定的键已经存在,此函数会更新键的值</item>
+            <item>如果 INI 文件中指定的节和键不存在,此函数会创建它们</item>
+            </list>
+            </remarks>
+            <returns>如果函数成功,则返回 <seealso langword="true"/>;否则,返回 <seealso langword="false"/></returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.FindWindow(System.String,System.String)">
+            <summary>
+             <see langword="[√]"/> 根据指定的窗口类名或窗口标题查找顶层窗口的句柄
+            </summary>
+            <param name="className">窗口类名（可以为 <see langword="null" />，表示忽略类名）</param>
+            <param name="captionName">窗口标题名（可以为 <see langword="null" />，表示忽略窗口标题）</param>
+            <remarks>
+            <list type="bullet">
+            <item>如果找到了符合条件的窗口，此函数返回窗口的句柄</item>
+            <item>如果没有找到符合条件的窗口，返回 <see cref="F:System.IntPtr.Zero"/></item>
+            <item>此函数只能查找顶层窗口，不能查找子窗口</item>
+            </list>
+            </remarks>
+            <returns>返回找到的窗口句柄。如果找不到窗口，返回 <see cref="F:System.IntPtr.Zero"/></returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.SetWindowPos(System.IntPtr,System.IntPtr,System.Int32,System.Int32,System.Int32,System.Int32,System.UInt32)">
+            <summary>
+            改变指定窗口的大小、位置和 Z 顺序
+            </summary>
+            <param name="hWnd">窗口句柄，表示要操作的窗口</param>
+            <param name="hWndInsertAfter">决定窗口 Z 顺序的句柄</param>
+            <param name="X">窗口新位置的左边缘坐标（相对于屏幕左上角）</param>
+            <param name="Y">窗口新位置的顶边缘坐标（相对于屏幕左上角）</param>
+            <param name="cx">窗口的新宽度，以像素为单位</param>
+            <param name="cy">窗口的新高度，以像素为单位</param>
+            <param name="uFlags">指定窗口大小和位置的标志位（组合了多种选项）</param>
+            <remarks>
+            <list type="bullet">
+            <item>可以使用此函数改变窗口的大小、位置以及它在 Z 顺序中的位置</item>
+            <item>如果窗口的大小或位置没有改变，该函数会返回 <seealso langword="true"/>，即使指定的参数没有改变</item>
+            <item>uFlags 可以指定如何操作窗口，常用的标志包括 <see cref="F:Ike.Standard.WinMessages.SWP_NOSIZE"/>（保持窗口大小不变）和 <see cref="F:Ike.Standard.WinMessages.SWP_NOMOVE"/>（保持窗口位置不变）</item>
+            </list>
+            </remarks>
+            <returns>如果函数成功，则返回 <seealso langword="true"/>；否则，返回 <seealso langword="false"/></returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.ShowWindow(System.IntPtr,System.Int32)">
+            <summary>
+             <see langword="[√]"/> 改变指定窗口的显示状态（例如最小化、最大化、隐藏、显示）
+            </summary>
+            <param name="hwnd">窗口句柄，表示要操作的窗口</param>
+            <param name="nCmdShow">指定窗口显示状态的参数,常用值包括 <see cref="F:Ike.Standard.WinMessages.SW_SHOWNORMAL"/>、<see cref="F:Ike.Standard.WinMessages.SW_MINIMIZE"/>、<see cref="F:Ike.Standard.WinMessages.SW_MAXIMIZE"/> 等</param>
+            <remarks>
+            <list type="bullet">
+            <item>此函数不能改变子窗口的显示状态，只能操作顶层窗口或弹出窗口</item>
+            <item>如果窗口当前已处于指定的显示状态，<see cref="M:Ike.Standard.WinAPI.ShowWindow(System.IntPtr,System.Int32)"></see> 不会做任何操作</item>
+            </list>
+            </remarks>
+            <returns>如果窗口之前是可见的且现在被隐藏，返回非零值；如果窗口之前是隐藏的且现在被显示，返回<see langword="0"/></returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.MoveWindow(System.IntPtr,System.Int32,System.Int32,System.Int32,System.Int32,System.Boolean)">
+            <summary>
+             <see langword="[√]"/> 改变指定窗口的位置和大小
+            </summary>
+            <param name="hWnd">窗口句柄，表示要操作的窗口</param>
+            <param name="X">窗口新的左上角X坐标（屏幕坐标系）</param>
+            <param name="Y">窗口新的左上角Y坐标（屏幕坐标系）</param>
+            <param name="nWidth">窗口的新宽度（像素）</param>
+            <param name="nHeight">窗口的新高度（像素）</param>
+            <param name="bRepaint">是否立即重绘窗口（通常设为true）</param>
+            <remarks>
+            <list type="bullet">
+            <item>此函数可以用于顶层窗口和子窗口</item>
+            <item>坐标和尺寸参数使用屏幕坐标系（对于顶层窗口）或父窗口客户区坐标系（对于子窗口）</item>
+            <item>如果窗口有菜单，新宽度和新高度应包括菜单的高度</item>
+            <item>对于子窗口，X和Y参数是相对于父窗口客户区的坐标</item>
+            </list>
+            </remarks>
+            <returns>如果函数成功，返回非零值；如果失败，返回<see langword="false"/></returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.SetThreadExecutionState(Ike.Standard.WinAPI.ExecutionState)">
+            <summary>
+             <see langword="[√]"/> 设置当前线程的执行状态，从而影响系统的电源管理行为。通过设置不同的执行状态标志，可以防止系统进入睡眠、休眠或关闭显示器
+            </summary>
+            <param name="esFlags">指定执行状态的枚举标志，可以是多个 <see cref="T:Ike.Standard.WinAPI.ExecutionState"/> 标志的组合</param>
+            <returns>返回上一个线程的 <see cref="T:Ike.Standard.WinAPI.ExecutionState"/> 状态，如果失败则返回 <see langword="0"></see></returns>
+            <remarks>
+            <list type="bullet">
+            <item>此函数可以用来阻止系统进入休眠或关闭显示器，常用于长时间运行的任务或需要保持显示器开启的操作</item>
+            <item>传递 <see cref="F:Ike.Standard.WinAPI.ExecutionState.Continuous"/> 标志时，状态将持续生效，直到下一次调用清除状态</item>
+            <item>如果不传递 <see cref="F:Ike.Standard.WinAPI.ExecutionState.Continuous"/>，设置的状态仅会在该调用结束时生效，之后系统将恢复默认行为</item>
+            <item>可以通过再次调用 <see cref="M:Ike.Standard.WinAPI.SetThreadExecutionState(Ike.Standard.WinAPI.ExecutionState)"/> 并只传递 <see cref="F:Ike.Standard.WinAPI.ExecutionState.Continuous"/> 来清除之前设置的状态</item>
+            <item>示例:阻止休眠-> SetThreadExecutionState(<see cref="F:Ike.Standard.WinAPI.ExecutionState.Continuous"/> | <see cref="F:Ike.Standard.WinAPI.ExecutionState.SystemRequired"/> | <see cref="F:Ike.Standard.WinAPI.ExecutionState.DisplayRequired"/>);</item>
+            <item>示例:恢复休眠-> SetThreadExecutionState(<see cref="F:Ike.Standard.WinAPI.ExecutionState.Continuous"/>);</item>
+            </list>
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetWindowThreadProcessId(System.IntPtr,System.Int32@)">
+            <summary>
+            通过窗体句柄获取进程ID
+            </summary>
+            <param name="hwnd">要检索线程和进程 ID 的窗口句柄,该句柄可以通过 <see cref="M:Ike.Standard.WinAPI.FindWindow(System.String,System.String)"/>,<see cref="M:Ike.Standard.WinAPI.GetForegroundWindow"/>等等函数获得</param>
+            <param name="ID">当此函数返回时，包含拥有该窗口的进程的标识符</param>
+            <returns>创建窗口的线程的标识符</returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetForegroundWindow">
+            <summary>
+            <see langword="[√]"/> 获取当前焦点窗体句柄
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetWindowRect(System.IntPtr,Ike.Standard.Structure.RECT@)">
+            <summary>
+            获取窗体大小矩形
+            </summary>
+            <param name="hWnd">窗体句柄</param>
+            <param name="lpRect">返回矩形数据</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.SetLocalTime(Ike.Standard.Structure.SystemTime@)">
+            <summary>
+             <see langword="[√]"/> 设置本地系统时间
+            </summary>
+            <param name="sysTime">包含要设置的本地时间信息的 <see cref="T:Ike.Standard.Structure.SystemTime"/> 结构体</param>
+            <remarks>
+            该方法通过调用 Win32 API `SetLocalTime` 来设置系统的本地时间。调用此方法需要管理员权限
+            </remarks>
+            <returns>
+            如果函数执行成功，则返回 <seealso langword="true"/>；否则，返回 <seealso langword="false"/>
+            </returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.OutputDebugString(System.String)">
+            <summary>
+             <see langword="[√]"/> 向调试器输出调试信息
+            </summary>
+            <param name="message">要输出的调试信息字符串</param>
+            <remarks>
+            该方法通过调用 Win32 API `OutputDebugString` 将指定的调试信息发送到调试器
+            调试信息可以通过调试工具（如 DebugView）捕获和查看
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.ShutdownBlockReasonCreate(System.IntPtr,System.String)">
+            <summary>
+            <see langword="[√]"/> 为指定窗口创建一个关机阻止原因，以防止系统关闭或重启
+            </summary>
+            <param name="hWnd">要设置关机阻止原因的窗口句柄</param>
+            <param name="reason">描述阻止关机的原因的字符串</param>
+            <returns>如果函数成功，返回值为非零；如果函数失败，返回值为零</returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.ShutdownBlockReasonDestroy(System.IntPtr)">
+            <summary>
+            <see langword="[√]"/> 销毁与指定窗口关联的关机阻止原因
+            </summary>
+            <param name="hWnd">要销毁关机阻止原因的窗口句柄</param>
+            <returns>如果函数成功，返回值为非零；如果函数失败，返回值为零</returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetClassName(System.IntPtr,System.Text.StringBuilder,System.Int32)">
+            <summary>
+            <see langword="[√]"/> 通过窗口句柄获取其类名
+            </summary>
+            <param name="hWnd">目标窗口的句柄</param>
+            <param name="lpClassName">用于接收类名的缓冲区</param>
+            <param name="nMaxCount">缓冲区的最大字符容量</param>
+            <returns>
+            成功时返回复制到缓冲区的字符数（不包括终止<see langword="null"/> 字符），失败时返回<see langword="0"/> ,可通过<see cref="M:System.Runtime.InteropServices.Marshal.GetLastWin32Error"/>获取错误代码
+            </returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetWindowText(System.IntPtr,System.Text.StringBuilder,System.Int32)">
+            <summary>
+            <see langword="[√]"/> 获取指定窗口的标题栏文本
+            </summary>
+            <param name="hWnd">目标窗口的句柄</param>
+            <param name="lpString">用于接收标题文本的缓冲区</param>
+            <param name="nMaxCount">缓冲区的最大字符容量</param>
+            <returns>
+            成功时返回复制到缓冲区的字符数（不包括终止<see langword="null"/> 字符），失败时返回<see langword="0"/> ,可通过<see cref="M:System.Runtime.InteropServices.Marshal.GetLastWin32Error"/>获取错误代码,如果目标窗口没有标题栏、标题为空或句柄无效，将返回空字符串
+            </returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.EnumWindows(Ike.Standard.WinAPI.EnumWindowsProc,System.IntPtr)">
+            <summary>
+            <see langword="[√]"/> 枚举屏幕上的所有顶层窗口,枚举顺序为Z序（即窗口叠放顺序），从最顶层窗口到最底层窗口,回调函数返回<see langword="true"/> 将继续枚举，返回<see langword="false"/> 将停止枚举
+            </summary>
+            <param name="lpEnumFunc">指向回调函数的委托</param>
+            <param name="lParam">应用程序定义的要传递给回调函数的值</param>
+            <returns>
+            如果函数成功，返回非零值；如果函数失败，返回零,可通过<see cref="M:System.Runtime.InteropServices.Marshal.GetLastWin32Error"/>获取错误代码
+            </returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetWindowThreadProcessId(System.IntPtr,System.UInt32@)">
+            <summary>
+            <see langword="[√]"/> 获取创建指定窗口的线程标识符和进程标识符,即使目标进程处于调试状态或被调试器附加，仍能正确获取标识符
+            </summary>
+            <param name="hWnd">目标窗口的句柄</param>
+            <param name="lpdwProcessId">输出参数，接收进程标识符</param>
+            <returns>
+            返回创建窗口的线程标识符。如果窗口句柄无效，返回<see langword="0"/>
+            </returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.CreateFileMapping(Microsoft.Win32.SafeHandles.SafeFileHandle,System.IntPtr,System.UInt32,System.UInt32,System.UInt32,System.String)">
+            <summary>
+            <see langword="[√]"/> 创建或打开一个命名的或未命名的文件映射对象,文件映射对象的大小不能超过磁盘上的实际文件大小
+            </summary>
+            <param name="hFile">要创建映射的文件的句柄，可创建基于内存的映射</param>
+            <param name="lpFileMappingAttributes">指向<see cref="T:Ike.Standard.WinAPI.SECURITY_ATTRIBUTES"/>结构的指针，决定返回的句柄能否被子进程继承</param>
+            <param name="flProtect">指定文件映射的保护类型</param>
+            <param name="dwMaximumSizeHigh">文件映射对象的最大大小的高32位</param>
+            <param name="dwMaximumSizeLow">文件映射对象的最大大小的低32位</param>
+            <param name="lpName">文件映射对象的名称，为空则创建匿名映射</param>
+            <returns>
+            如果成功，返回文件映射对象的句柄
+            </returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.MapViewOfFile(Microsoft.Win32.SafeHandles.SafeFileHandle,System.UInt32,System.UInt32,System.UInt32,System.UInt32)">
+            <summary>
+            <see langword="[√]"/> 将文件映射对象的视图映射到当前进程的地址空间,映射的视图必须与系统的内存分配粒度对齐(通常为64KB),多个进程可以通过映射同一文件映射对象来共享内存
+            </summary>
+            <param name="hFileMappingObject">文件映射对象的句柄</param>
+            <param name="dwDesiredAccess">指定对文件视图的访问类型</param>
+            <param name="dwFileOffsetHigh">视图起始偏移的高32位</param>
+            <param name="dwFileOffsetLow">视图起始偏移的低32位</param>
+            <param name="dwNumberOfBytesToMap">要映射的字节数，为0则映射整个文件</param>
+            <returns>
+            如果成功，返回映射视图的起始地址；如果失败，返回<see cref="F:System.IntPtr.Zero"/>，
+            </returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.UnmapViewOfFile(System.IntPtr)">
+            <summary>
+            <see langword="[√]"/> 取消映射当前进程地址空间中的文件视图
+            </summary>
+            <param name="lpBaseAddress">要取消映射的视图的基地址</param>
+            <returns>
+            如果成功，返回非零值；如果失败，返回零
+            </returns>
+            <remarks>
+            该方法通过调用Win32 API UnmapViewOfFile取消文件视图映射
+            取消映射后，所有指向该视图的指针都将无效
+            系统会延迟写入磁盘直到所有视图都被取消映射
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetStdHandle(System.Int32)">
+            <summary>
+            <see langword="[√]"/> 获取标准输入、输出或错误设备的句柄
+            </summary>
+            <param name="nStdHandle">标准设备类型</param>
+            <returns>
+            如果成功，返回请求的设备句柄；如果失败，返回<see cref="F:System.IntPtr.Zero"/>
+            </returns>
+            <remarks>
+            标准设备包括标准输入(<see cref="F:Ike.Standard.WinMessages.STD_INPUT_HANDLE"/>)、标准输出(<see cref="F:Ike.Standard.WinMessages.STD_OUTPUT_HANDLE"/>)和标准错误(<see cref="F:Ike.Standard.WinMessages.STD_ERROR_HANDLE"/>)
+            在GUI应用程序中调用可能返回无效句柄
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetConsoleMode(System.IntPtr,System.UInt32@)">
+            <summary>
+            <see langword="[√]"/> 获取指定控制台输入或屏幕缓冲区的当前输入模式 <br/><br/>控制台模式决定了控制台如何处理输入和输出，如启用虚拟终端处理等,输入和输出缓冲区需要分别获取其模式
+            </summary>
+            <param name="hConsoleHandle">控制台输入或屏幕缓冲区的句柄</param>
+            <param name="lpMode">输出参数，接收当前控制台模式</param>
+            <returns>
+            如果成功，返回非零值；如果失败，返回零
+            </returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.SetConsoleMode(System.IntPtr,System.UInt32)">
+            <summary>
+            <see langword="[√]"/> 设置指定控制台输入或屏幕缓冲区的输入模式
+            </summary>
+            <param name="hConsoleHandle">控制台输入或屏幕缓冲区的句柄</param>
+            <param name="dwMode">要设置的控制台模式标志</param>
+            <returns>
+            如果成功，返回非零值；如果失败，返回零
+            </returns>
+            <remarks>
+            常见的模式包括<see cref="F:Ike.Standard.WinMessages.ENABLE_VIRTUAL_TERMINAL_PROCESSING"/>等
+            修改输入模式会影响读取行为执行
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.SendMessage(System.IntPtr,System.UInt32,System.IntPtr,System.IntPtr)">
+            <summary>
+            <see langword="[√]"/> 向指定窗口发送消息并等待消息处理完成
+            </summary>
+            <param name="hWnd">目标窗口的句柄。如果此参数为 <see cref="F:System.IntPtr.Zero"/>，则消息会被发送到系统中的所有顶层窗口</param>
+            <param name="Msg">要发送的消息标识符,常用消息常量定义在 <see cref="T:Ike.Standard.WinMessages"/> 类中</param>
+            <param name="wParam">附加的消息特定信息</param>
+            <param name="lParam">附加的消息特定信息</param>
+            <remarks>
+            <list type="bullet">
+            <item>此函数是同步调用，会等待目标窗口处理完消息后才返回</item>
+            <item>如果目标窗口属于另一个线程，<see cref="M:Ike.Standard.WinAPI.SendMessage(System.IntPtr,System.UInt32,System.IntPtr,System.IntPtr)"/> 会切换到该线程的上下文</item>
+            <item>对于跨进程发送消息，参数中的数据必须能被目标进程访问</item>
+            </list>
+            </remarks>
+            <returns>返回值取决于发送的具体消息，通常表示消息处理的结果</returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.PostMessage(System.IntPtr,System.UInt32,System.IntPtr,System.IntPtr)">
+            <summary>
+            <see langword="[√]"/> 将消息放入与创建指定窗口的线程关联的消息队列后立即返回（异步发送）
+            </summary>
+            <param name="hWnd">目标窗口的句柄。特殊值 <see cref="F:Ike.Standard.WinMessages.HWND_NOTOPMOST"/>表示发送到所有顶层窗口</param>
+            <param name="Msg">要发送的消息标识符,常用消息常量定义在 <see cref="T:Ike.Standard.WinMessages"/> 类中</param>
+            <param name="wParam">附加的消息特定信息</param>
+            <param name="lParam">附加的消息特定信息</param>
+            <remarks>
+            <list type="bullet">
+            <item>此函数是异步调用，将消息放入队列后立即返回，不等待消息处理</item>
+            <item>如果目标窗口属于当前线程，消息会被直接发送到窗口过程</item>
+            <item>对于跨线程/跨进程通信，参数中的指针数据必须有效且可访问</item>
+            <item>如果目标窗口句柄无效，函数会失败但不会报错（返回<see langword="false"/> ）</item>
+            </list>
+            </remarks>
+            <returns>如果函数成功，返回 <see langword="true"/>；否则返回 <see langword="false"/></returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetSystemInfo(Ike.Standard.WinAPI.SYSTEM_INFO@)">
+            <summary>
+            <see langword="[√]"/> 获取当前进程运行所在系统的信息
+            </summary>
+            <param name="lpSystemInfo">接收系统信息的结构体</param>
+            <remarks>
+            <list type="bullet">
+            <item>在WOW64环境下，返回的是32位系统的信息</item>
+            <item>dwNumberOfProcessors返回的是逻辑处理器数量</item>
+            </list>
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetNativeSystemInfo(Ike.Standard.WinAPI.SYSTEM_INFO@)">
+            <summary>
+            <see langword="[√]"/> 获取本地系统的真实信息（不受WOW64影响）
+            </summary>
+            <param name="lpSystemInfo">接收系统信息的结构体</param>
+            <remarks>
+            <list type="bullet">
+            <item>在64位系统上运行32位进程时，仍返回64位系统的真实信息</item>
+            <item>与<see cref="M:Ike.Standard.WinAPI.GetSystemInfo(Ike.Standard.WinAPI.SYSTEM_INFO@)"/>的区别仅在于WOW64环境下的行为</item>
+            <item>建议在需要确定实际系统架构时使用此函数</item>
+            </list>
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetSystemMetrics(System.Int32)">
+            <summary>
+            <see langword="[√]"/> 获取系统度量信息（屏幕、界面元素尺寸等）
+            </summary>
+            <param name="nIndex">系统度量指标ID,在<see cref="T:Ike.Standard.WinMessages"/>类中,以SM_*的常量参数ID,如<see cref="F:Ike.Standard.WinMessages.SM_CXSCREEN"/></param>
+            <returns>请求的度量值（像素或布尔值）</returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetCurrentThreadId">
+            <summary>
+            <see langword="[√]"/> 获取当前线程的唯一标识符
+            </summary>
+            <returns>当前线程的ID（非零值）</returns>
+            <remarks>
+            线程ID在系统范围内唯一，直到线程终止后可能被回收重用
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetCurrentProcessId">
+            <summary>
+            <see langword="[√]"/> 获取当前进程的唯一标识符
+            </summary>
+            <returns>当前进程的ID（非零值）</returns>
+            <remarks>
+            进程ID在系统范围内唯一，直到进程终止后可能被回收重用
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetCurrentProcess">
+            <summary>
+            获取当前进程的伪句柄
+            </summary>
+            <returns>总返回值为 -1 的伪句柄（无需关闭）</returns>
+            <remarks>
+            <list type="bullet">
+            <item>伪句柄仅在当前进程上下文中有效</item>
+            <item>不可传递给其他进程使用</item>
+            <item>无需调用释放句柄</item>
+            </list>
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.VirtualAlloc(System.IntPtr,System.UInt32,System.UInt32,System.UInt32)">
+            <summary>
+            在调用进程的虚拟地址空间中分配内存
+            </summary>
+            <param name="lpAddress">
+            期望的起始地址（传<see cref="F:System.IntPtr.Zero"/>表示系统自动分配）
+            </param>
+            <param name="dwSize">要分配的内存大小（字节）</param>
+            <param name="flAllocationType">分配类型,在<see cref="T:Ike.Standard.WinMessages"/>类中,以<see langword="MEM_*"/>的常量参数,如<see cref="F:Ike.Standard.WinMessages.MEM_COMMIT"/></param>
+            <param name="flProtect">内存保护属性,在<see cref="T:Ike.Standard.WinMessages"/>类中,以<see langword="PAGE_*"/>的常量参数,如<see cref="F:Ike.Standard.WinMessages.PAGE_READWRITE"/></param>
+            <returns>
+            成功返回分配的内存地址，失败返回<see cref="F:System.IntPtr.Zero"/>
+            可通过<see cref="M:System.Runtime.InteropServices.Marshal.GetLastWin32Error"/>获取错误代码
+            </returns>
+            <remarks>
+            分配大小会自动对齐到系统页面边界（通常4KB）
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.VirtualFree(System.IntPtr,System.UInt32,System.UInt32)">
+            <summary>
+            释放虚拟内存
+            </summary>
+            <param name="lpAddress">要释放的内存起始地址</param>
+            <param name="dwSize">
+            要释放的大小（<see cref="F:Ike.Standard.WinMessages.MEM_DECOMMIT"/>时有效，<see cref="F:Ike.Standard.WinMessages.MEM_RELEASE"/> 必须为0）
+            </param>
+            <param name="dwFreeType">释放类型,在<see cref="T:Ike.Standard.WinMessages"/>类中,以<see langword="MEM_*"/>的常量参数,如<see cref="F:Ike.Standard.WinMessages.MEM_DECOMMIT"/></param>
+            <returns>成功返回true，失败返回false</returns>
+            <remarks>
+            <see cref="F:Ike.Standard.WinMessages.MEM_RELEASE"/>会完全释放由<see cref="M:Ike.Standard.WinAPI.VirtualAlloc(System.IntPtr,System.UInt32,System.UInt32,System.UInt32)"/>保留的整个区域
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.VirtualAllocEx(System.IntPtr,System.IntPtr,System.UInt32,System.UInt32,System.UInt32)">
+            <summary>
+            在指定进程的虚拟地址空间中分配内存
+            </summary>
+            <param name="hProcess">目标进程句柄（需<see cref="F:Ike.Standard.WinMessages.PROCESS_VM_OPERATION"/>权限）</param>
+            <param name="lpAddress">
+            期望的起始地址（传<see cref="F:System.IntPtr.Zero"/>表示系统自动分配）
+            </param>
+            <param name="dwSize">要分配的内存大小（字节）</param>
+            <param name="flAllocationType">分配类型,在<see cref="T:Ike.Standard.WinMessages"/>类中,以<see langword="MEM_*"/>的常量参数,如<see cref="F:Ike.Standard.WinMessages.MEM_COMMIT"/></param>
+            <param name="flProtect">内存保护属性,在<see cref="T:Ike.Standard.WinMessages"/>类中,以<see langword="PAGE_*"/>的常量参数,如<see cref="F:Ike.Standard.WinMessages.PAGE_READWRITE"/></param>
+            <returns>
+            成功返回分配的内存地址，失败返回<see cref="F:System.IntPtr.Zero"/>
+            可通过<see cref="M:System.Runtime.InteropServices.Marshal.GetLastWin32Error"/>获取错误代码
+            </returns>
+            <remarks>
+            分配的内存初始内容为0，大小会自动对齐到系统页面边界
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.VirtualFreeEx(System.IntPtr,System.IntPtr,System.UInt32,System.UInt32)">
+            <summary>
+            释放指定进程中的虚拟内存
+            </summary>
+            <param name="hProcess">目标进程句柄（需<see cref="F:Ike.Standard.WinMessages.PROCESS_VM_OPERATION"/>权限）</param>
+            <param name="lpAddress">要释放的内存起始地址</param>
+            <param name="dwSize">
+            要释放的大小（<see cref="F:Ike.Standard.WinMessages.MEM_DECOMMIT"/>时有效，<see cref="F:Ike.Standard.WinMessages.MEM_RELEASE"/>必须为0）
+            </param>
+            <param name="dwFreeType">释放类型（<see cref="F:Ike.Standard.WinMessages.MEM_RELEASE"/>）</param>
+            <returns>成功返回true，失败返回false</returns>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.WriteProcessMemory(System.IntPtr,System.IntPtr,System.Byte[],System.UInt32,System.Int32@)">
+            <summary>
+            向目标进程写入内存数据
+            </summary>
+            <param name="hProcess">目标进程句柄（需<see cref="F:Ike.Standard.WinMessages.PROCESS_VM_WRITE"/>权限）</param>
+            <param name="lpBaseAddress">目标内存起始地址</param>
+            <param name="lpBuffer">要写入的数据缓冲区</param>
+            <param name="nSize">要写入的字节数</param>
+            <param name="lpNumberOfBytesWritten">实际写入的字节数</param>
+            <returns>成功返回true，失败可通过<see cref="M:System.Runtime.InteropServices.Marshal.GetLastWin32Error"/>获取错误码</returns>
+            <remarks>
+            写入前应确保内存区域有<see cref="F:Ike.Standard.WinMessages.PAGE_READWRITE"/>或<see cref="F:Ike.Standard.WinMessages.PAGE_EXECUTE_READWRITE"/>权限
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.VirtualProtectEx(System.IntPtr,System.IntPtr,System.UInt32,System.UInt32,System.UInt32@)">
+            <summary>
+            修改目标进程的内存保护属性
+            </summary>
+            <param name="hProcess">目标进程句柄（需<see cref="F:Ike.Standard.WinMessages.PROCESS_VM_WRITE"/>权限）</param>
+            <param name="lpAddress">内存起始地址</param>
+            <param name="dwSize">内存区域大小</param>
+            <param name="flNewProtect">新的保护属性（<see langword="PAGE_*"/> 常量）</param>
+            <param name="lpflOldProtect">返回原来的保护属性</param>
+            <returns>成功返回true，失败可通过<see cref="M:System.Runtime.InteropServices.Marshal.GetLastWin32Error"/>获取错误码</returns>
+            <remarks>
+            典型用法：临时修改为可写(<see cref="F:Ike.Standard.WinMessages.PAGE_READWRITE"/>)，写入后恢复原属性
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.ReadProcessMemory(System.IntPtr,System.IntPtr,System.Byte[],System.UInt32,System.Int32@)">
+            <summary>
+            读取目标进程的内存数据
+            </summary>
+            <param name="hProcess">目标进程句柄（需<see cref="F:Ike.Standard.WinMessages.PROCESS_VM_WRITE"/>权限）</param>
+            <param name="lpBaseAddress">要读取的内存起始地址</param>
+            <param name="lpBuffer">接收数据的缓冲区</param>
+            <param name="nSize">要读取的字节数</param>
+            <param name="lpNumberOfBytesRead">实际读取的字节数</param>
+            <returns>成功返回true，失败可通过<see cref="M:System.Runtime.InteropServices.Marshal.GetLastWin32Error"/>获取错误码</returns>
+            <remarks>
+            读取前应确保内存区域有可读权限
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.IsWow64Process(System.IntPtr,System.Boolean@)">
+            <summary>
+            检测目标进程是否为WOW64（32位进程运行在64位系统）
+            </summary>
+            <param name="hProcess">目标进程句柄（需<see cref="F:Ike.Standard.WinMessages.PROCESS_QUERY_LIMITED_INFORMATION"/>权限）</param>
+            <param name="wow64Process">返回是否为WOW64进程</param>
+            <returns>成功返回true，失败可通过<see cref="M:System.Runtime.InteropServices.Marshal.GetLastWin32Error"/>获取错误码</returns>
+            <remarks>
+            在64位系统上检测32位进程的关键API
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.SetPriorityClass(System.IntPtr,System.UInt32)">
+            <summary>
+            设置指定进程的优先级类别
+            </summary>
+            <param name="hProcess">
+            目标进程的句柄（需具备<see cref="F:Ike.Standard.WinMessages.PROCESS_SET_INFORMATION"/>权限）
+            可使用<see cref="M:Ike.Standard.WinAPI.GetCurrentProcess"/>获取当前进程的伪句柄
+            </param>
+            <param name="dwPriorityClass">
+            优先级类别，在<see cref="T:Ike.Standard.WinMessages"/>类中，以<see langword="PRIORITY_*"/>的常量参数，
+            如<see cref="F:Ike.Standard.WinMessages.PRIORITY_HIGH"/>或<see cref="F:Ike.Standard.WinMessages.PRIORITY_NORMAL"/>
+            </param>
+            <returns>
+            成功返回非零值，失败返回零
+            可通过<see cref="M:System.Runtime.InteropServices.Marshal.GetLastWin32Error"/>获取错误代码
+            </returns>
+            <remarks>
+            修改优先级可能影响系统稳定性，尤其是<see cref="F:Ike.Standard.WinMessages.PRIORITY_REALTIME"/>级别
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetExitCodeProcess(System.IntPtr,System.UInt32@)">
+            <summary>
+            获取指定进程的退出代码
+            </summary>
+            <param name="hProcess">
+            目标进程的句柄（需具备<see cref="F:Ike.Standard.WinMessages.PROCESS_QUERY_INFORMATION"/>或<see cref="F:Ike.Standard.WinMessages.PROCESS_QUERY_LIMITED_INFORMATION"/>权限）
+            </param>
+            <param name="lpExitCode">
+            接收退出代码的变量指针。如果进程仍在运行，返回<see cref="F:Ike.Standard.WinMessages.STILL_ACTIVE"/>（259）
+            </param>
+            <returns>
+            成功返回非零值，失败返回零
+            可通过<see cref="M:System.Runtime.InteropServices.Marshal.GetLastWin32Error"/>获取错误代码
+            </returns>
+            <remarks>
+            此函数可用于监控进程是否已终止
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinAPI.GetProcessTimes(System.IntPtr,System.Int64@,System.Int64@,System.Int64@,System.Int64@)">
+            <summary>
+            获取指定进程的时间统计信息（CPU占用、创建时间等）
+            </summary>
+            <param name="hProcess">
+            目标进程的句柄（需具备<see cref="F:Ike.Standard.WinMessages.PROCESS_QUERY_INFORMATION"/>或<see cref="F:Ike.Standard.WinMessages.PROCESS_QUERY_LIMITED_INFORMATION"/>权限）
+            </param>
+            <param name="lpCreationTime">
+            接收进程创建时间（FILETIME结构，单位100纳秒，从1601-01-01 UTC计算）
+            </param>
+            <param name="lpExitTime">
+            接收进程退出时间（未退出则为零）
+            </param>
+            <param name="lpKernelTime">
+            接收进程在内核模式下的CPU时间（单位100纳秒）
+            </param>
+            <param name="lpUserTime">
+            接收进程在用户模式下的CPU时间（单位100纳秒）
+            </param>
+            <returns>
+            成功返回非零值，失败返回零
+            可通过<see cref="M:System.Runtime.InteropServices.Marshal.GetLastWin32Error"/>获取错误代码
+            </returns>
+            <remarks>
+            时间值可通过<see cref="M:System.DateTime.FromFileTime(System.Int64)"/>转换为可读格式
+            </remarks>
+        </member>
+        <member name="T:Ike.Standard.WinMessages">
+            <summary>
+            常量值
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.STD_INPUT_HANDLE">
+            <summary>
+            表示标准输入设备的句柄标识符
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.ENABLE_EXTENDED_FLAGS">
+            <summary>
+            控制台扩展功能标志
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.ENABLE_QUICK_EDIT_MODE">
+            <summary>
+            控制台快速编辑模式标志
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.STD_OUTPUT_HANDLE">
+            <summary>
+            标准输出设备句柄标识符
+            <para>Windows API 常量，对应标准输出流的句柄值</para>
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.STD_ERROR_HANDLE">
+            <summary>
+            标准错误输出（Standard Error）的设备句柄标识符
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.ENABLE_VIRTUAL_TERMINAL_PROCESSING">
+            <summary>
+            启用虚拟终端处理的控制台模式标志
+            <para>允许控制台解析ANSI转义序列(如颜色代码)</para>
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SW_SHOWNORMAL">
+            <summary>
+            正常显示窗口。如果窗口被最小化或最大化，窗口会恢复到原始大小和位置
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SW_HIDE">
+            <summary>
+            隐藏窗口，并激活其他窗口
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SW_RESTORE">
+            <summary>
+            激活并显示窗口。如果窗口被最小化或最大化，窗口会恢复到原始大小和位置
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SW_SHOWMINIMIZED">
+            <summary>
+            激活并最小化窗口
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SW_MAXIMIZE">
+            <summary>
+            激活并最大化窗口
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SW_SHOWNOACTIVATE">
+            <summary>
+            显示窗口，但不改变窗口的激活状态。如果窗口被最小化或最大化，窗口会恢复到原始大小和位置
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SW_MINIMIZE">
+            <summary>
+            显示窗口，并保持窗口处于最小化状态
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SW_SHOWMINNOACTIVE">
+            <summary>
+            显示窗口，并将窗口最小化，但不改变窗口的激活状态
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SW_SHOWNA">
+            <summary>
+            显示窗口的当前大小和位置，并保持窗口处于非激活状态
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SW_SHOWDEFAULT">
+            <summary>
+            显示窗口，并将其设置为最顶层窗口
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SWP_NOSIZE">
+            <summary>
+            不调整窗口大小
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SWP_NOMOVE">
+            <summary>
+            不调整窗口位置
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SWP_NOZORDER">
+            <summary>
+            维持窗口的 Z 顺序（忽略 hWndInsertAfter 参数）
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SWP_NOREDRAW">
+            <summary>
+            如果窗口被隐藏，保持窗口的隐藏状态
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SWP_NOACTIVATE">
+            <summary>
+            不激活窗口。如果未设置此标志，则窗口会被激活
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SWP_FRAMECHANGED">
+            <summary>
+            如果窗口已最小化，则保持最小化状态
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SWP_HIDEWINDOW">
+            <summary>
+            隐藏窗口
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SWP_SHOWWINDOW">
+            <summary>
+            显示窗口
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SWP_NOOWNERZORDER">
+            <summary>
+            禁用窗口的客户区部分更新,不改变所有者窗口的 Z 顺序
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SWP_NOSENDCHANGING">
+            <summary>
+            阻止生成 WM_SYNCPAINT 消息
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SWP_DRAWFRAME">
+            <summary>
+            画出窗口的边框（如果存在）
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.HWND_TOP">
+            <summary>
+            忽略所有其他标志，并将窗口置于顶层
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.HWND_NOTOPMOST">
+            <summary>
+            将窗口置于非顶层，即使窗口已设置为最顶层窗口
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.HWND_TOPMOST">
+            <summary>
+            将窗口置于顶层窗口之上
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_NULL">
+            <summary>空消息（用于窗口激活测试）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_CLOSE">
+            <summary>关闭窗口请求</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_COMMAND">
+            <summary>命令消息（按钮点击/菜单选择等）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_DESTROY">
+            <summary>窗口销毁通知</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_SIZE">
+            <summary>窗口尺寸改变</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_MOVE">
+            <summary>窗口位置改变</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_SETTEXT">
+            <summary>设置文本内容</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_GETTEXT">
+            <summary>获取文本内容</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_GETTEXTLENGTH">
+            <summary>获取文本长度</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_ENABLE">
+            <summary>控件启用/禁用状态变更</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_KEYDOWN">
+            <summary>按键按下</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_KEYUP">
+            <summary>按键释放</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_CHAR">
+            <summary>字符输入</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_MOUSEMOVE">
+            <summary>鼠标移动</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_LBUTTONDOWN">
+            <summary>左键按下</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_LBUTTONUP">
+            <summary>左键释放</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_USER">
+            <summary>用户自定义消息起始值</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_NOTIFY">
+            <summary>控件通知消息（如按钮点击）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_PASTE">
+            <summary>粘贴操作</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_COPY">
+            <summary>复制操作</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.WM_CUT">
+            <summary>剪切操作</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXSCREEN">
+            <summary>主屏幕工作区宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYSCREEN">
+            <summary>主屏幕工作区高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYVSCROLL">
+            <summary>垂直滚动条箭头高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXHSCROLL">
+            <summary>水平滚动条箭头宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYCAPTION">
+            <summary>窗口标题栏高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXBORDER">
+            <summary>窗口边框宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYBORDER">
+            <summary>窗口边框高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXDLGFRAME">
+            <summary>对话框框架宽度（等同于SM_CXFIXEDFRAME）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYDLGFRAME">
+            <summary>对话框框架高度（等同于SM_CYFIXEDFRAME）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYVTHUMB">
+            <summary>垂直滚动条拇指高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXHTHUMB">
+            <summary>水平滚动条拇指宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXICON">
+            <summary>图标默认宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYICON">
+            <summary>图标默认高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXCURSOR">
+            <summary>光标默认宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYCURSOR">
+            <summary>光标默认高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYMENU">
+            <summary>菜单栏高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXFULLSCREEN">
+            <summary>全屏窗口客户区宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYFULLSCREEN">
+            <summary>全屏窗口客户区高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYKANJIWINDOW">
+            <summary>Kanji窗口高度（日语系统）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_MOUSEPRESENT">
+            <summary>鼠标是否存在（非零表示存在）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYVSCROLL_OBSOLETE">
+            <summary>垂直滚动条高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXHSCROLL_OBSOLETE">
+            <summary>水平滚动条宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_DEBUG">
+            <summary>调试版Windows标志</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_SWAPBUTTON">
+            <summary>鼠标左右键交换（非零表示已交换）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_RESERVED1">
+            <summary>保留值</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_RESERVED2">
+            <summary>保留值</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_RESERVED3">
+            <summary>保留值</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_RESERVED4">
+            <summary>保留值</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXMIN">
+            <summary>最小窗口宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYMIN">
+            <summary>最小窗口高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXSIZE">
+            <summary>窗口标题按钮宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYSIZE">
+            <summary>窗口标题按钮高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXSIZEFRAME">
+            <summary>可调整窗口边框宽度（等同于SM_CXFRAME）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYSIZEFRAME">
+            <summary>可调整窗口边框高度（等同于SM_CYFRAME）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXMINTRACK">
+            <summary>最小窗口跟踪宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYMINTRACK">
+            <summary>最小窗口跟踪高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXDOUBLECLK">
+            <summary>双击区域宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYDOUBLECLK">
+            <summary>双击区域高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXICONSPACING">
+            <summary>图标标题换行宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYICONSPACING">
+            <summary>图标标题换行高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_MENUDROPALIGNMENT">
+            <summary>菜单弹出对齐标志（非零表示右对齐）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_PENWINDOWS">
+            <summary>PenWindows扩展安装标志</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_DBCSENABLED">
+            <summary>是否启用DBCS（双字节字符集）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CMOUSEBUTTONS">
+            <summary>鼠标按钮数量（0=无鼠标）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_SECURE">
+            <summary>安全启动标志（非零表示安全模式）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXEDGE">
+            <summary>3D边框宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYEDGE">
+            <summary>3D边框高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXMINSPACING">
+            <summary>最小窗口动画宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYMINSPACING">
+            <summary>最小窗口动画高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXSMICON">
+            <summary>非客户区图标宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYSMICON">
+            <summary>非客户区图标高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXSMSIZE">
+            <summary>小标题按钮宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYSMSIZE">
+            <summary>小标题按钮高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXMENUSIZE">
+            <summary>菜单栏按钮宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYMENUSIZE">
+            <summary>菜单栏按钮高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_ARRANGE">
+            <summary>窗口排列方向标志（非零表示从右到左）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXMINIMIZED">
+            <summary>最小窗口动画宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYMINIMIZED">
+            <summary>最小窗口动画高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXMAXTRACK">
+            <summary>最大窗口跟踪宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYMAXTRACK">
+            <summary>最大窗口跟踪高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXMAXIMIZED">
+            <summary>最大化窗口宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYMAXIMIZED">
+            <summary>最大化窗口高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_NETWORK">
+            <summary>网络连接标志（非零表示已连接）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CLEANBOOT">
+            <summary>窗口清理标志（非零表示需要清理）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_MOUSEWHEELPRESENT">
+            <summary>鼠标滚轮存在标志（非零表示存在）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYVSCROLL_ARROW">
+            <summary>垂直滚动条箭头高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXHSCROLL_ARROW">
+            <summary>水平滚动条箭头宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXVIRTUALSCREEN">
+            <summary>虚拟屏幕宽度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYVIRTUALSCREEN">
+            <summary>虚拟屏幕高度（像素）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CMONITORS">
+            <summary>显示器数量</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_SAMEDISPLAYFORMAT">
+            <summary>显示器颜色格式一致标志</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_IMMENABLED">
+            <summary>输入法窗口标志（非零表示存在）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXPADDEDBORDER">
+            <summary>像素双击宽度（XP+）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_DIGITIZER">
+            <summary>数字转换器输入设备状态（Win7+）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_MAXIMUMTOUCHES">
+            <summary>最大触摸点数（Win7+）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_REMOTESESSION">
+            <summary>远程终端会话标志</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_SHUTTINGDOWN">
+            <summary>关闭按钮存在标志</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_REMOTECONTROL">
+            <summary>远程控制会话标志</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_TABLETPC">
+            <summary>平板电脑模式标志</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_MEDIACENTER">
+            <summary>媒体中心版标志</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_STARTER">
+            <summary>Starter版标志</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_SERVERR2">
+            <summary>Server R2版标志</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CXSCREENDPI">
+            <summary>主显示器水平DPI（Win8.1+）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CYSCREENDPI">
+            <summary>主显示器垂直DPI（Win8.1+）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_CONVERTIBLESLATEMODE">
+            <summary>交互接触输入标志（Win8+）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.SM_SYSTEMDOCKED">
+            <summary>系统启动模式标志（Win8+）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.MEM_COMMIT">
+            <summary>提交物理内存</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.MEM_RESERVE">
+            <summary>保留虚拟地址空间</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.MEM_RESET">
+            <summary>重置内存内容（需配合MEM_COMMIT）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.MEM_LARGE_PAGES">
+            <summary>大页面内存（需SeLockMemory权限）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.MEM_DECOMMIT">
+            <summary>释放已提交/保留的内存</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.MEM_RELEASE">
+            <summary>完全释放地址空间</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PAGE_EXECUTE_READWRITE">
+            <summary>可执行读写</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PAGE_READWRITE">
+            <summary>可读写</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.FILE_MAP_ALL_ACCESS">
+            <summary>
+            对文件映射视图的完全访问权限
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PAGE_EXECUTE">
+            <summary>仅执行</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PAGE_NOACCESS">
+            <summary>不可访问</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PAGE_WRITECOPY">
+            <summary>写入时拷贝（COW机制）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PAGE_EXECUTE_WRITECOPY">
+            <summary>执行时拷贝</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PROCESS_VM_OPERATION">
+            <summary>内存操作权限,是内存操作的基础权限</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PROCESS_VM_READ">
+            <summary>内存读取权限,需要搭配<see cref="F:Ike.Standard.WinMessages.PROCESS_VM_OPERATION"/>使用</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PROCESS_VM_WRITE">
+            <summary>内存写入权限,需要搭配<see cref="F:Ike.Standard.WinMessages.PROCESS_VM_OPERATION"/>使用</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PROCESS_ALL_ACCESS">
+            <summary>完全控制权限, 警告：需要管理员权限且可能触发杀毒软件</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PROCESS_QUERY_LIMITED_INFORMATION">
+            <summary>
+            允许查询有限进程信息 Windows Vista+ 新增的轻量级查询权限 </summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PROCESS_SET_INFORMATION">
+            <summary>允许设置进程优先级</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PROCESS_QUERY_INFORMATION">
+            <summary>允许查询进程信息</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PRIORITY_IDLE">
+            <summary>空闲优先级（系统空闲时运行）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PRIORITY_NORMAL">
+            <summary>正常优先级（默认）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PRIORITY_HIGH">
+            <summary>高优先级（可能影响系统响应）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PRIORITY_REALTIME">
+            <summary>实时优先级（慎用，可能导致系统冻结）</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PRIORITY_BELOW_NORMAL">
+            <summary>低于正常优先级</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.PRIORITY_ABOVE_NORMAL">
+            <summary>高于正常优先级</summary>
+        </member>
+        <member name="F:Ike.Standard.WinMessages.STILL_ACTIVE">
+            <summary>进程仍在运行的退出码</summary>
+        </member>
+        <member name="T:Ike.Standard.WinMethod">
+            <summary>
+            Windows API实现方法
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.WinMethod.FindWindow(System.String,System.Boolean)">
+            <summary>
+            查找指定窗体句柄
+            </summary>
+            <param name="name">窗体标题或者窗体类别,取决于<paramref name="nameIsTitle"/>标志</param>
+            <param name="nameIsTitle">表示查找句柄是通过窗体标题还是窗体类别,<see langword="true"/>表示使用窗体标题查找,反之使用窗体类别查找 </param>
+            <returns>返回查找的窗体句柄,找不到则返回<see cref="F:System.IntPtr.Zero"/> </returns>
+            <exception cref="T:System.ArgumentNullException"></exception>
+        </member>
+        <member name="M:Ike.Standard.WinMethod.DisableQuickEdit">
+            <summary>
+            禁用控制台编辑
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.WinMethod.EnableQuickEdit">
+            <summary>
+            启用控制台快速编辑模式（恢复默认编辑功能）
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.WinMethod.EnableAnsiSupport">
+            <summary>
+            启用控制台ANSI转义序列支持
+            </summary>
+            <remarks>
+            <para>功能说明：</para>
+            <list type="bullet">
+            <item>通过设置控制台模式启用虚拟终端处理</item>
+            <item>允许解析ANSI颜色代码(如\x1b[31m)等转义序列</item>
+            <item>Windows 10 1607及以上版本原生支持</item>
+            </list>
+            </remarks>
+            <exception cref="T:System.InvalidOperationException"></exception>
+        </member>
+        <member name="M:Ike.Standard.WinMethod.KeepSystemAwake">
+            <summary>
+            保持系统唤醒状态以及显示器开启（持续生效）
+            </summary>
+            <remarks>
+            [<see langword="2025年4月27日08:41:42" />]
+            </remarks>
+        </member>
+        <member name="M:Ike.Standard.WinMethod.ReleaseSystemWake">
+            <summary>
+            恢复系统默认的电源管理行为,取消<see cref="M:Ike.Standard.WinMethod.KeepSystemAwake"/>的状态
+            </summary>
+            <remarks>
+            [<see langword="2025年4月27日08:41:42" />]
+            </remarks>
+        </member>
+        <member name="T:Ike.Standard.Sockets">
+            <summary>
+            <see cref="T:System.Net.Sockets.Socket"/> 操作类
+            </summary>
+            <summary>
+            <see cref="T:System.Net.Sockets.Socket"/> 操作类
+            </summary>
+            <summary>
+            <see cref="T:System.Net.Sockets.Socket"/> 操作类
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.Sockets.MessageType">
+            <summary>
+            侦听消息类型
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Sockets.MessageType.Receive">
+            <summary>
+            接收
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Sockets.MessageType.Error">
+            <summary>
+            异常
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Sockets.MessageType.Info">
+            <summary>
+            信息
+            </summary>
+        </member>
+        <member name="T:Ike.Standard.Sockets.SocketListen">
+            <summary>
+            端口消息侦听
+            </summary>
+        </member>
+        <member name="P:Ike.Standard.Sockets.SocketListen.ReceiveStatus">
+            <summary>
+            获取Socket侦听是否开启
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Sockets.SocketListen._disposed">
+            <summary>
+            控制监听状态
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Sockets.SocketListen._port">
+            <summary>
+            侦听端口号
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Sockets.SocketListen._listenConnect">
+            <summary>
+            侦听连接数
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Sockets.SocketListen._createAnInstance">
+            <summary>
+            侦听实例创建状态
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Sockets.SocketListen._method">
+            <summary>
+            消息处理的回调方法
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Sockets.SocketListen._asyncreplyMethod">
+            <summary>
+            消息处理回复的回调方法
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SocketListen.#ctor(System.Int32,System.Int32,System.Action{System.String,Ike.Standard.Sockets.MessageType})">
+            <summary>
+            初始化侦听实例,创建一个接收<see cref="T:System.Net.Sockets.Socket"/>消息的服务端,不会回复客户端消息
+            </summary>
+            <param name="portNumber">侦听端口号</param>
+            <param name="listenConnect">侦听最大连接数</param>
+            <param name="method">接收消息的以及日志信息的回调方法</param>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SocketListen.#ctor(System.Int32,System.Int32,System.Action{System.String,Ike.Standard.Sockets.MessageType},System.Func{System.String,System.Threading.Tasks.Task{System.String}})">
+            <summary>
+            初始化侦听实例,创建一个接收并且响应回复的<see cref="T:System.Net.Sockets.Socket"/>服务端
+            </summary>
+            <param name="portNumber">侦听端口号</param>
+            <param name="listenConnect">侦听最大连接数</param>
+            <param name="method">接收消息的以及日志信息的回调方法,在此处用于获取日志信息</param>
+            <param name="replyMethod">处理并且回复客户端的回调方法</param>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SocketListen.Stop">
+            <summary>
+            停止消息侦听
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SocketListen.Start">
+            <summary>
+            启动消息侦听
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SocketListen.ReceiveMessage(System.Net.Sockets.Socket)">
+            <summary>
+            接收消息转换为字符串
+            </summary>
+            <param name="client">socket对象</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SendMessage(System.String,System.Int32,System.String)">
+            <summary>
+            <see cref="T:System.Net.Sockets.Socket"/>消息发送,不接收返回信息
+            </summary>
+            <param name="ip">IP地址</param>
+            <param name="port">端口号</param>
+            <param name="message">发送的消息</param>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SendMessageAsync(System.String,System.Int32,System.String)">
+            <summary>
+            异步<see cref="T:System.Net.Sockets.Socket"/>消息发送,不接收返回信息
+            </summary>
+            <param name="ip">IP地址</param>
+            <param name="port">端口号</param>
+            <param name="message">发送的消息</param>
+            <returns>返回任务对象</returns>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SendAndReceive(System.String,System.Int32,System.String,System.Int32)">
+            <summary>
+            <see cref="T:System.Net.Sockets.Socket"/>消息发送,发送到指定的服务端，并接收响应
+            </summary>
+            <param name="ip">IP地址</param>
+            <param name="port">端口号</param>
+            <param name="message">发送的消息</param>
+            <param name="receiveTimeout">指定接收消息的超时时间(ms)</param>
+            <returns>接收到的响应消息</returns>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SendAndReceiveAsync(System.String,System.Int32,System.String,System.Int32)">
+            <summary>
+            异步<see cref="T:System.Net.Sockets.Socket"/>消息发送,发送到指定的服务端，并接收响应
+            </summary>
+            <param name="ip">IP地址</param>
+            <param name="port">端口号</param>
+            <param name="message">发送的消息</param>
+            <param name="receiveTimeout">指定接收消息的超时时间(ms)</param>
+            <returns>接收到的响应消息</returns>
+        </member>
+        <member name="T:Ike.Standard.Sockets.SocketSend">
+             <summary>
+            <see cref="T:System.Net.Sockets.Socket"/>消息发送
+             </summary>
+        </member>
+        <member name="F:Ike.Standard.Sockets.SocketSend._method">
+            <summary>
+            消息处理方法
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Sockets.SocketSend._sendIpaddress">
+            <summary>
+            发送到的IP地址
+            </summary>
+        </member>
+        <member name="F:Ike.Standard.Sockets.SocketSend._sendPoetNumber">
+            <summary>
+            发送的端口号
+            </summary>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SocketSend.#ctor(System.String,System.Int32,System.Action{System.String,Ike.Standard.Sockets.MessageType})">
+            <summary>
+            初始化消息发送实例化
+            </summary>
+            <param name="iPAddress">发送到的地址</param>
+            <param name="portNumber">端口号</param>
+            <param name="method">消息处理方法</param>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SocketSend.SendToServer(System.String,System.Int32,System.String)">
+            <summary>
+            <see cref="T:System.Net.Sockets.Socket"/>消息发送,发送到指定服务端
+            </summary>
+            <param name="iP">IP</param>
+            <param name="port">端口号</param>
+            <param name="message">发送的消息</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SocketSend.Send(System.String)">
+            <summary>
+            <see cref="T:System.Net.Sockets.Socket"/>消息发送
+            </summary>
+            <param name="message">发送的消息</param>
+            <returns></returns>
+        </member>
+        <member name="M:Ike.Standard.Sockets.SocketSend.SendMessage(System.Net.IPAddress,System.Int32,System.String)">
+            <summary>
+            消息发送,发送到当前指定的位置
+            </summary>
+            <param name="iP">IP地址</param>
+            <param name="port">端口号</param>
+            <param name="message">发送的消息</param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>
