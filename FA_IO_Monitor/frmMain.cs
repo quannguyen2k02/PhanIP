@@ -133,6 +133,7 @@ namespace FA_IO_Monitor
         /// 机种颜色名称文档路径
         /// </summary>
         internal static readonly string modelColorPath = Path.Combine(BasePath, "ModelColor.txt");
+        internal static readonly string ModelTypeSPPath = Path.Combine(BasePath, "ModelTypeSP.txt");
         /// <summary>
         /// 机种尺寸文件路径
         /// </summary>
@@ -645,6 +646,8 @@ namespace FA_IO_Monitor
             /// 日期
             /// </summary>
             public string DATETIME { set; get; }
+            public string TypeSP { set; get; }
+
 
         }
 
@@ -987,10 +990,10 @@ namespace FA_IO_Monitor
             txb_io_user.Text = ioUser;
             string ioUserPassword = IniFile.IniReadValue(IniSection.IOSet.ToString(), "Password", inifilepath).Trim();
             txb_io_password.Text = ioUserPassword;
-            if (string.IsNullOrWhiteSpace(ioUser) || string.IsNullOrWhiteSpace(ioUserPassword))
-            {
-                MessageBox.Show("未配置IO设备电脑用户名或密码", "Tips", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
+            //if (string.IsNullOrWhiteSpace(ioUser) || string.IsNullOrWhiteSpace(ioUserPassword))
+            //{
+            //    MessageBox.Show("未配置IO设备电脑用户名或密码", "Tips", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            //}
 
         }
 
@@ -2691,23 +2694,70 @@ namespace FA_IO_Monitor
                 ws.Url = WebService;
                 ShowMessageInternal(MessageType.Begin, richMsg, "Loading WebService Assembly...");
                 SaveLog(LogType.SysLog, "Loading Assembly...");
+                //try
+                //{
+                //    //ws.Discover();
+                //    sw.Stop();
+                //    ts = sw.Elapsed;
+                //    ShowMessageInternal(MessageType.Success, richMsg, "Load assembly sucessful,Used time(ms):" + ts.Milliseconds);
+                //    SaveLog(LogType.SysLog, "Load assembly sucessful,Used time(ms):" + ts.Milliseconds);
+                //    b_connectWebService = true;
+                //}
+                //catch (Exception e)
+                //{
+                //    sw.Stop();
+                //    ts = sw.Elapsed;
+                //    ShowMessageInternal(MessageType.Failure, richMsg, "Fail to load assembly,Used time(ms):" + ts.Milliseconds);
+                //    SaveLog(LogType.SysLog, "Fail to load assembly,Used time(ms):" + ts.Milliseconds);
+                //    ShowMessageInternal(MessageType.Error, richMsg, e.Message);
+                //    SaveLog(LogType.SysLog, e.Message);
+                //    b_connectWebService = false;
+                //    return;
+                //}
                 try
                 {
-                    ws.Discover();
+                    HttpWebRequest request =
+                        (HttpWebRequest)WebRequest.Create(
+                            ws.Url.TrimEnd('?') + "?wsdl"
+                        );
+
+                    request.Method = "GET";
+                    request.Timeout = 5000; // 5 giây
+
+                    using (HttpWebResponse response =
+                        (HttpWebResponse)request.GetResponse())
+                    {
+                        if (response.StatusCode != HttpStatusCode.OK)
+                        {
+                            throw new Exception("Cannot connect to SOAP Web Service.");
+                        }
+                    }
+
                     sw.Stop();
                     ts = sw.Elapsed;
-                    ShowMessageInternal(MessageType.Success, richMsg, "Load assembly sucessful,Used time(ms):" + ts.Milliseconds);
-                    SaveLog(LogType.SysLog, "Load assembly sucessful,Used time(ms):" + ts.Milliseconds);
+
+                    ShowMessageInternal(MessageType.Success, richMsg,
+                        "Connect WebService successful, Used time(ms):" + ts.TotalMilliseconds);
+
+                    SaveLog(LogType.SysLog,
+                        "Connect WebService successful, Used time(ms):" + ts.TotalMilliseconds);
+
                     b_connectWebService = true;
                 }
                 catch (Exception e)
                 {
                     sw.Stop();
                     ts = sw.Elapsed;
-                    ShowMessageInternal(MessageType.Failure, richMsg, "Fail to load assembly,Used time(ms):" + ts.Milliseconds);
-                    SaveLog(LogType.SysLog, "Fail to load assembly,Used time(ms):" + ts.Milliseconds);
+
+                    ShowMessageInternal(MessageType.Failure, richMsg,
+                        "Fail to connect WebService, Used time(ms):" + ts.TotalMilliseconds);
+
+                    SaveLog(LogType.SysLog,
+                        "Fail to connect WebService, Used time(ms):" + ts.TotalMilliseconds);
+
                     ShowMessageInternal(MessageType.Error, richMsg, e.Message);
                     SaveLog(LogType.SysLog, e.Message);
+
                     b_connectWebService = false;
                     return;
                 }
@@ -4990,22 +5040,25 @@ namespace FA_IO_Monitor
 
         public bool GetKeyInfoFromView_ForCode100(string stageCode, string keyInfoType, ref ServiceTag stag)
         {
-            stag.CPNCOLOR = string.Empty;
+            stag.TypeSP = string.Empty;
+
             clsInfoNameValue[] clsInfoNameValues = new clsInfoNameValue[] { };
             string keyInfoFromView = ws.GetKeyInfoFromView(stag.USN, stageCode, keyInfoType, ref clsInfoNameValues);
             if (keyInfoFromView == "OK")
             {
                 foreach (var item in clsInfoNameValues)
                 {
+                    
                     switch (item.InfoName)
                     {
-                        case "CPNCOLOR":
-                            stag.CPNCOLOR = item.InfoValue.Trim().Replace(",", "").Replace(" ", "");
+                        case "TYPESP":
+                            stag.TypeSP = item.InfoValue.Trim().Replace(",", "").Replace(" ", "");
                             return true;
                     }
                 }
             }
             return false;
+
         }
 
 
@@ -5020,20 +5073,34 @@ namespace FA_IO_Monitor
             {
                 Debug.WriteStep(107, $"SFCS获取机种信息");
                 ws.Url = webservice;
-                ws.Discover();
+                //ws.Discover();
+                
 
                 WebFA.clsRequestData clsRequestData = new WebFA.clsRequestData();
                 WebFA.clsRequestData result = ws.GetUUTData(stag.USN.ToUpper(), "TS", clsRequestData, 0);
                 bool colorResult = GetKeyInfoFromView("TS", "53", ref stag);
+                bool Code100Result = GetKeyInfoFromView_ForCode100("TS", "100", ref stag);
                 if (!colorResult)
                 {
                     ShowMessageInternal(MessageType.Error, richMsg, "GetKeyInfoFromView CPNCOLOR Fail");
                     SaveLog(LogType.SysLog, "GetKeyInfoFromView CPNCOLOR Fail");
                 }
+                
                 else
                 {
                     ShowMessageInternal(MessageType.Success, richMsg, "GetKeyInfoFromView CPNCOLOR -> " + stag.CPNCOLOR);
                 }
+
+                if (!Code100Result)
+                {
+                    ShowMessageInternal(MessageType.Error, richMsg, "GetKeyInfoFromView Code 100 Fail");
+                    SaveLog(LogType.SysLog, "GetKeyInfoFromView Code 100 Fail");
+                }
+                else
+                {
+                    ShowMessageInternal(MessageType.Success, richMsg, "GetKeyInfoFromView Code 100 -> TypeSP: " + stag.TypeSP);
+                }
+
                 if (result == null)
                 {
                     ShowMessageInternal(MessageType.Error, richMsg, "GetUUTData return null");
@@ -5811,6 +5878,7 @@ namespace FA_IO_Monitor
                     if (stag != null)
                     {
                         ServiceTags.Add(stag);
+
                         UpdateSevTagInfo2Listview(listSN, stag);
                         RefreshWaitUse(ServiceTags, lstWaitUseSN);
                         //
@@ -6528,6 +6596,60 @@ namespace FA_IO_Monitor
             return atsTemplateName;
         }
 
+        private string ModelTypeSPTemplate(string typeSP, string atsTemplateName)
+        {
+            Debug.WriteStep(1232, "Model TypeSP Check");
+            if (string.IsNullOrWhiteSpace(typeSP))
+            {
+                ShowMessageInternal(MessageType.Warning, richMsg, $"TypeSP was empty.'{typeSP}'");
+                return atsTemplateName;
+            }
+            if (!File.Exists(ModelTypeSPPath))
+            {
+                File.WriteAllText(ModelTypeSPPath, "Template,TypeSP,ModelName,\r\n");
+            }
+            string par = IniFile.IniReadValue(IniSection.SysConfig.ToString(), "TypeSPTemplate", IniFilePath);
+            if (string.IsNullOrWhiteSpace(par))
+            {
+                par = "False";
+            }
+            bool re = bool.TryParse(par, out bool cb);
+            // 数据没有转换成功或者数据转换成功但是数据是False则返回原模板名称
+            if (!re)
+            {
+                ShowMessageInternal(MessageType.Begin, richMsg, $"Can not find TypeSPTemplate (re={re} cb={cb}) -> {atsTemplateName}");
+                return atsTemplateName;
+            }
+            if (re && !cb)
+            {
+                ShowMessageInternal(MessageType.Begin, richMsg, $"TypeSPTemplate was turn off.");
+                return atsTemplateName;
+            }
+            string[] allLines = File.ReadAllLines(ModelTypeSPPath);
+            ShowMessageInternal(MessageType.Begin, richMsg,
+            $"ModelTypeSPTemplate Info:\r\n" +
+            $"atsTemplateName:{atsTemplateName}\r\n" +
+            $"TypeSP:{typeSP}");
+            // 如果颜色文档中存在指定信息,则返回对应的模板
+            foreach (var line in allLines)
+            {
+                string[] items = line.Split(',');
+                // 判断当前行包含颜色以及机种模板名称
+                if (items.Contains(typeSP) && items.Contains(atsTemplateName))
+                {
+                    string result = items.First();
+                    ShowMessageInternal(MessageType.Success, richMsg, $"Convert astTemplate sucessfully {atsTemplateName} -> {result}");
+                    return result;
+                }
+                else
+                {
+                    ShowMessageInternal(MessageType.Begin, richMsg, $"Mismatching:{line}");
+                }
+            }
+            ShowMessageInternal(MessageType.Begin, richMsg, $"Convert astTemplate sucessfully -> {atsTemplateName}");
+            return atsTemplateName;
+        }
+
 
         /// <summary>
         /// 發送機種信息到指定的測試設備
@@ -6536,7 +6658,8 @@ namespace FA_IO_Monitor
         {
             Debug.WriteStep(121, "写入机种名称到设备");
             // 匹配机种模板颜色
-            string atsTemplateName = ModelColorTemplate(STAG_IN_USE.CPNCOLOR, STAG_IN_USE.MODEL);
+            string atsTemplateNameByColor = ModelColorTemplate(STAG_IN_USE.CPNCOLOR, STAG_IN_USE.MODEL);
+            string atsTemplateName = ModelTypeSPTemplate(STAG_IN_USE.TypeSP, atsTemplateNameByColor);
             int station = Convert.ToInt16(STAG_IN_USE.STATION);
             if (string.IsNullOrEmpty(atsTemplateName) || atsTemplateName == "NA")
             {
@@ -6620,7 +6743,8 @@ namespace FA_IO_Monitor
                     STAG_IN_USE = ServiceTags[0];
                 }
                 // 匹配机种模板颜色
-                string atsTemplateName = ModelColorTemplate(STAG_IN_USE.CPNCOLOR, STAG_IN_USE.MODEL);
+                string atsTemplateNameByColor = ModelColorTemplate(STAG_IN_USE.CPNCOLOR, STAG_IN_USE.MODEL);
+                string atsTemplateName = ModelTypeSPTemplate(STAG_IN_USE.TypeSP, atsTemplateNameByColor);
                 if (string.IsNullOrEmpty(atsTemplateName) || atsTemplateName == "NA")
                 {
                     Debug.WriteStep(121, "跳过写入机种名称到所有设备,机种名称为空");
@@ -7680,6 +7804,7 @@ namespace FA_IO_Monitor
                     {
                         MessageBox.Show(getContent, "获取远程文档失败", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
+
                     else
                     {
                         DataModel data = JsonConvert.DeserializeObject<DataModel>(getContent);

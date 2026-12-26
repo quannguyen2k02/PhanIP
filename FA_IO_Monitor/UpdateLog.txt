@@ -1,4 +1,8 @@
-﻿2.0.7.3  -  [2025年10月9日16:08:00]
+﻿2.0.7.5  -  [2026年12月26日12:28:00]
+- Update new webservice
+2.0.7.4  -  [2026年3月14日09:28:00]
+-Update get from code 100 to distinguish different model with the same name and color
+2.0.7.3  -  [2025年10月9日16:08:00]
 一,新增发送IO设备主机用户名密码到待测电脑,用于映射设备网盘
 
 2.0.7.2  -  [2025年9月9日09:28:00]

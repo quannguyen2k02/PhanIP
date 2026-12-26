@@ -3,7 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="FA_IO_Monitor_WebFA_WebService" Type="(Web Service URL)" Scope="Application">
-      <Value Profile="(Default)">http://10.62.201.215/Tester.WebService/WebService.asmx</Value>
+      <Value Profile="(Default)">http://10.69.225.170/Tester.WebService/WebService.asmx</Value>
     </Setting>
   </Settings>
 </SettingsFile>
